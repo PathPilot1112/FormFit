@@ -25,11 +25,11 @@ export default function Hero() {
   return (
     <section className="relative w-full min-h-[760px] bg-dark-surface text-light-on-primary flex flex-col justify-between overflow-hidden">
       <img
-        src="https://lh3.googleusercontent.com/aida/ALJJyrCSeHxifGdLHIoS5aDNSGNyXK7ms8CKqPBLj4xOBGk4h45U5r4w-cwEI_yiPvk67GXpvEK9uh5F1I1oliPgk6b322orLYgNNR59d50h9YEmfAwmgTYTLfcZbi4ZAuOBiNihGCWoSJP-VZQXOshJCG_ECbo_VZke-A43suRIfHUa6YIaoi84kznaSSdhyHEc5kPPXmkH6jz4mQRc7WpPlQ79q7IQWj2URJGI0vgzv1-NjO_XPDi08NSnZgjMFJk"
+        src="/hero-mountains.jpg"
         alt="Misty mountain ridges at twilight"
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-dark-surface/55" />
+      <div className="absolute inset-0 bg-gradient-to-b from-dark-surface/40 via-dark-surface/35 to-dark-surface/65" />
 
       <header className="relative z-10 w-full">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-6">

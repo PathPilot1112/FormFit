@@ -1,47 +1,75 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  describeDimensions,
+  describeFileSize,
+  describeFormat,
+  getPreset,
+  type ExamPreset,
+} from '@/lib/exam-presets';
 
-type PresetKey = 'ssc' | 'upsc' | 'gre';
-
-interface PresetData {
-  targetKb: string;
-  dimensions: string;
-  rawKb: string;
-  compressedKb: string;
+interface SamplePreset {
+  key: string;
+  exam: string;
+  docType: string;
+  label: string;
+  rawKb: number;
+  preset: ExamPreset;
 }
 
-const presetData: Record<PresetKey, PresetData> = {
-  ssc: {
-    targetKb: '20–50 KB',
-    dimensions: '413 × 531 px',
-    rawKb: '184 KB',
-    compressedKb: '42 KB',
+const samplePresets: SamplePreset[] = [
+  {
+    key: 'ssc-signature',
+    exam: 'SSC CGL',
+    docType: 'signature',
+    label: 'SSC CGL · Signature',
+    rawKb: 38,
   },
-  upsc: {
-    targetKb: '20–300 KB',
-    dimensions: '350 × 350 px',
-    rawKb: '412 KB',
-    compressedKb: '148 KB',
+  {
+    key: 'upsc-photo',
+    exam: 'UPSC CSE',
+    docType: 'photo',
+    label: 'UPSC CSE · Photo',
+    rawKb: 412,
   },
-  gre: {
-    targetKb: 'Under 500 KB',
-    dimensions: '240 × 320 px',
-    rawKb: '620 KB',
-    compressedKb: '210 KB',
+  {
+    key: 'bank-photo',
+    exam: 'IBPS PO',
+    docType: 'photo',
+    label: 'IBPS PO · Photo',
+    rawKb: 184,
   },
-};
+]
+  .map((sample) => {
+    const preset = getPreset(sample.exam, sample.docType);
+    return preset ? { ...sample, preset } : null;
+  })
+  .filter((sample): sample is SamplePreset => sample !== null);
 
-const presets: { key: PresetKey; label: string }[] = [
-  { key: 'ssc', label: 'SSC CGL' },
-  { key: 'upsc', label: 'UPSC CSE' },
-  { key: 'gre', label: 'GRE (ETS)' },
-];
+function compressedTarget(preset: ExamPreset): number | null {
+  const min = preset.fileSize?.minKB ?? 0;
+  const max = preset.fileSize?.maxKB;
+  if (max == null) return null;
+  return Math.max(min, Math.round(max * 0.84));
+}
 
 export default function LivePreview() {
-  const [preset, setPreset] = useState<PresetKey>('ssc');
+  const [activeKey, setActiveKey] = useState(samplePresets[0]?.key ?? '');
   const [compressed, setCompressed] = useState(false);
-  const data = presetData[preset];
+
+  const sample =
+    samplePresets.find((item) => item.key === activeKey) ?? samplePresets[0];
+
+  if (!sample) {
+    return null;
+  }
+
+  const { preset } = sample;
+  const targetKb = compressedTarget(preset);
+  const targetSize = describeFileSize(preset);
+  const dimensions = describeDimensions(preset);
+  const format = describeFormat(preset);
 
   return (
     <section id="live-preview" className="w-full bg-light-surface py-16 md:py-20">
@@ -51,7 +79,9 @@ export default function LivePreview() {
             See a photo check in action.
           </h2>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Switch between exam rules to see how FormFit flags oversized files and compresses them inside your browser tab.
+            These are live checks against the mapped preset data. Switch exam
+            rules to see how FormFit flags oversized files and compresses them
+            inside your browser tab.
           </p>
         </div>
 
@@ -59,11 +89,19 @@ export default function LivePreview() {
           <div className="bg-light-surface-container-low p-6 md:p-8 rounded-sm flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-col gap-1 min-w-0">
-                <span className="font-label text-label-sm text-light-on-surface-variant">Sample File</span>
-                <h3 className="font-title text-title-lg text-light-on-surface">passport_photo_2026.jpg</h3>
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Sample File
+                </span>
+                <h3 className="font-title text-title-lg text-light-on-surface">
+                  passport_photo_2026.jpg
+                </h3>
+                <span className="font-mono text-label-sm text-light-on-surface-variant">
+                  {format} · {preset.docType.replace(/-/g, ' ')}
+                </span>
               </div>
               <span
                 role="status"
+                aria-live="polite"
                 className={`inline-flex items-center px-3 py-1 rounded-full ${
                   compressed
                     ? 'bg-success-container text-on-success-container'
@@ -71,48 +109,62 @@ export default function LivePreview() {
                 }`}
               >
                 <span className="font-label text-label-sm">
-                  {compressed ? 'Ready to upload' : `Too large — ${data.rawKb}`}
+                  {compressed
+                    ? 'Ready to upload'
+                    : `Too large — ${sample.rawKb} KB`}
                 </span>
               </span>
             </div>
 
             <div className="flex flex-wrap gap-2" role="group" aria-label="Sample exam preset">
-              {presets.map((p) => (
+              {samplePresets.map((item) => (
                 <button
-                  key={p.key}
+                  key={item.key}
                   type="button"
                   onClick={() => {
-                    setPreset(p.key);
+                    setActiveKey(item.key);
                     setCompressed(false);
                   }}
-                  className={`preview-preset-btn px-4 py-2.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer ${
-                    preset === p.key
+                  className={`px-4 py-2.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer ${
+                    item.key === sample.key
                       ? 'bg-light-primary text-light-on-primary'
                       : 'bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high'
                   }`}
                 >
-                  {p.label}
+                  {item.label}
                 </button>
               ))}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-light-surface-container-lowest p-4 rounded-sm flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">Target Size</span>
-                <span className="font-mono text-mono-md text-light-on-surface tabular-nums">{data.targetKb}</span>
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Target Size
+                </span>
+                <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  {targetSize}
+                </span>
               </div>
               <div className="bg-light-surface-container-lowest p-4 rounded-sm flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">Dimensions</span>
-                <span className="font-mono text-mono-md text-light-on-surface tabular-nums">{data.dimensions}</span>
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Dimensions
+                </span>
+                <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  {dimensions}
+                </span>
               </div>
               <div className="bg-light-surface-container-lowest p-4 rounded-sm flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">Your File</span>
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Your File
+                </span>
                 <span
                   className={`font-mono text-mono-md tabular-nums ${
                     compressed ? 'text-success' : 'text-light-error'
                   }`}
                 >
-                  {compressed ? data.compressedKb : data.rawKb}
+                  {compressed && targetKb != null
+                    ? `${targetKb} KB`
+                    : `${sample.rawKb} KB`}
                 </span>
               </div>
             </div>
@@ -123,7 +175,11 @@ export default function LivePreview() {
               className="w-full bg-light-primary text-light-on-primary hover:bg-light-primary-container py-4 px-6 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               <span>
-                {compressed ? 'Reset sample photo' : `Compress to ${data.compressedKb}`}
+                {compressed
+                  ? 'Reset sample photo'
+                  : targetKb != null
+                    ? `Compress to ${targetKb} KB`
+                    : 'No size rule to compress'}
               </span>
             </button>
           </div>

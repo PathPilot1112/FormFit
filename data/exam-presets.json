@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 2,
+  "generatedOn": "2026-12-10",
+  "statusLegend": {
+    "cross_checked": "2 or more independent coaching/news sites agree. Official notice NOT yet read by us.",
+    "disputed": "Sources disagree on at least one number. Do not publish until checked against the official notice.",
+    "unverified": "Single source or uncertain cycle. Check before publishing.",
+    "verified": "Matched against the official notice by a human. Reserved: no preset has this yet."
+  },
+  "categories": [
+    { "id": "government-jobs", "label": "Government Jobs (SSC)", "exams": ["SSC CGL", "SSC CHSL", "SSC GD"] },
+    { "id": "railways", "label": "Railways (RRB)", "exams": ["RRB NTPC"] },
+    { "id": "banking", "label": "Banking", "exams": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"] },
+    { "id": "civil-services", "label": "Civil Services and Defence (UPSC)", "exams": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"] },
+    { "id": "entrance-engineering", "label": "Engineering Entrance", "exams": ["GATE", "JEE Main"] },
+    { "id": "entrance-medical", "label": "Medical Entrance", "exams": ["NEET UG"] },
+    { "id": "entrance-management", "label": "Management Entrance", "exams": ["CAT"] },
+    { "id": "entrance-law", "label": "Law Entrance", "exams": ["CLAT UG", "CLAT PG"] },
+    { "id": "entrance-university", "label": "University Entrance", "exams": ["CUET UG"] }
+  ],
+  "docTypes": ["photo", "postcard-photo", "signature", "thumb-impression", "handwritten-declaration"],
+  "presets": [
+    {
+      "id": "ssc-live-photo",
+      "appliesTo": ["SSC CGL", "SSC CHSL"],
+      "category": "government-jobs",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "live",
+      "format": [],
+      "dimensions": null,
+      "fileSize": null,
+      "background": "light",
+      "rules": ["Photo is captured live through webcam or mobile camera inside the application", "No cap, mask or glasses"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.examdetail.in/tools/exam-photo-resizer/ssc-cgl",
+          "https://www.pw.live/ssc/exams/ssc-chsl-photo-and-signature-size"
+        ],
+        "notes": "Nothing to resize. Show a 'captured live' notice and offer the signature tool."
+      }
+    },
+    {
+      "id": "ssc-cgl-chsl-signature",
+      "appliesTo": ["SSC CGL", "SSC CHSL"],
+      "category": "government-jobs",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": {
+        "mode": "approx",
+        "width": 6.0,
+        "height": 2.0,
+        "unit": "cm",
+        "alternatives": [{ "width": 4.0, "height": 2.0, "unit": "cm" }],
+        "suggestedPx": { "width": 140, "height": 60 }
+      },
+      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Black ink on plain white paper", "Running handwriting, not capital letters"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.examdetail.in/tools/exam-photo-resizer/ssc-cgl",
+          "https://www.pw.live/ssc/exams/ssc-cgl-signature-upload-rules",
+          "https://www.pw.live/ssc/exams/ssc-cgl-photo-and-signature-size-2026",
+          "https://guidely.in/blog/ssc-cgl-photo-and-signature-size"
+        ],
+        "notes": "10-20 KB JPEG agrees everywhere. Size in cm: most sources say 6 x 2 cm (one cites the 21 May 2026 CGL notice, Annexure-IV); some say 4 x 2 cm. The 140x60 px figure comes from coaching sites, not the notice. KB window is the check that matters."
+      }
+    },
+    {
+      "id": "ssc-gd-photo",
+      "appliesTo": ["SSC GD"],
+      "category": "government-jobs",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 3.5, "height": 4.5, "unit": "cm", "suggestedPx": { "width": 200, "height": 230 } },
+      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Recent coloured passport-size photo"],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": ["https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size", "https://testbook.com/news/ssc-gd-signature-photo-size/"],
+        "notes": "Coaching sites only. CGL/CHSL moved to live capture in 2026, so check whether the current GD notice also does."
+      }
+    },
+    {
+      "id": "ssc-gd-signature",
+      "appliesTo": ["SSC GD"],
+      "category": "government-jobs",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 4.0, "height": 2.0, "unit": "cm", "alternatives": [{ "width": 6.0, "height": 2.0, "unit": "cm" }], "suggestedPx": { "width": 140, "height": 60 } },
+      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Black ink, running handwriting"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": ["https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size", "https://testbook.com/news/ssc-gd-signature-photo-size/"],
+        "notes": "Sources split between 4 x 2 cm and 6 x 2 cm. KB window agrees."
+      }
+    },
+    {
+      "id": "bank-photo",
+      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "category": "banking",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 200, "height": 230, "unit": "px", "physical": { "width": 3.5, "height": 4.5, "unit": "cm" } },
+      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "background": "light",
+      "dpi": null,
+      "rules": ["Recent coloured passport-style photo", "Face clearly visible, no sunglasses or cap"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.practicemock.com/blog/ibps-rrb-photo-and-signature-size/amp/",
+          "https://guidely.in/blog/ibps-so-photo-and-signature-size-a",
+          "https://www.pw.live/banking/exams/sbi-po-apply-online",
+          "https://www.mahendras.org/blogs/sbi-po-online-registration-process-or-how-to-apply-online-step-wise-guide"
+        ],
+        "notes": "Same numbers across IBPS and SBI sources. Some recent SBI cycles also ask for a live photo. Confirm per notice."
+      }
+    },
+    {
+      "id": "bank-signature",
+      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "category": "banking",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 140, "height": 60, "unit": "px" },
+      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Black ink on white paper", "Capital letters not accepted"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.practicemock.com/blog/ibps-rrb-photo-and-signature-size/amp/",
+          "https://www.bankersadda.com/how-to-upload-photograph-signature-documents-for-sbi-cbo-2026/",
+          "https://www.pw.live/banking/exams/sbi-po-apply-online"
+        ],
+        "notes": "One source lists signature as 3.0 x 1.5 cm, another 3.5 x 1.5 cm. Pixel size is the preferred value, not a hard limit."
+      }
+    },
+    {
+      "id": "bank-thumb-impression",
+      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "category": "banking",
+      "country": "IN",
+      "docType": "thumb-impression",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 240, "height": 240, "unit": "px", "dpi": 200, "physical": { "width": 3, "height": 3, "unit": "cm" } },
+      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "background": "white",
+      "dpi": 200,
+      "rules": ["Left thumb, black or blue ink, on white paper", "Right thumb allowed if left is unavailable (per SBI notice)"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.practicemock.com/blog/ibps-rrb-hand-written-declaration/amp/",
+          "https://www.bankersadda.com/?p=518760",
+          "https://www.adda247.com/jobs/sbi-clerk-photo-and-signature-resizer/"
+        ],
+        "notes": "One IBPS RRB page says 20-100 KB. Most say 20-50 KB."
+      }
+    },
+    {
+      "id": "bank-handwritten-declaration",
+      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "category": "banking",
+      "country": "IN",
+      "docType": "handwritten-declaration",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 800, "height": 400, "unit": "px", "dpi": 200, "physical": { "width": 10, "height": 5, "unit": "cm" } },
+      "fileSize": { "minKB": 50, "maxKB": 100 },
+      "background": "white",
+      "dpi": 200,
+      "rules": ["Black pen on white paper, no cutting or correction", "English only", "Not in capital letters", "Copy the exact declaration text from the notice"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.adda247.com/jobs/ibps-po-handwritten-declaration",
+          "https://www.practicemock.com/blog/ibps-clerk-handwritten-declaration/amp/?p=164254",
+          "https://www.mahendras.org/blogs/sbi-po-online-registration-process-or-how-to-apply-online-step-wise-guide"
+        ],
+        "notes": "This is the document applicants struggle with most. Strong feature for the product."
+      }
+    },
+    {
+      "id": "rrb-ntpc-photo-live",
+      "appliesTo": ["RRB NTPC"],
+      "category": "railways",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "live",
+      "format": [],
+      "dimensions": null,
+      "fileSize": null,
+      "background": "light",
+      "rules": ["CEN 06/2026 and CEN 07/2026: photo captured live via webcam or phone", "Do not photograph an old printed photo"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.pw.live/railway/exams/rrb-ntpc-photo-and-signature-size",
+          "https://www.oliveboard.in/blog/rrb-ntpc-photo-and-signature-details/"
+        ],
+        "notes": "Older CENs used uploads of 20-50 KB or 30-70 KB. Different sites quote different old numbers, so ignore them."
+      }
+    },
+    {
+      "id": "rrb-ntpc-signature",
+      "appliesTo": ["RRB NTPC"],
+      "category": "railways",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "min", "width": 140, "height": 60, "unit": "px" },
+      "fileSize": { "minKB": 30, "maxKB": 49 },
+      "background": "white",
+      "dpi": 100,
+      "rules": ["Black ink running handwriting on white paper", "Scan at 100 DPI or higher", "Aim for 35-45 KB to stay safely inside the window"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.pw.live/railway/exams/rrb-ntpc-photo-and-signature-size",
+          "https://www.oliveboard.in/blog/rrb-ntpc-photo-and-signature-details/",
+          "https://www.oliveboard.in/blog/?p=254141"
+        ],
+        "notes": "Applies to CEN 06/2026 and 07/2026. Minimum KB of 30 means small signatures must be padded up. Group D and ALP not confirmed."
+      }
+    },
+    {
+      "id": "gate-photo",
+      "appliesTo": ["GATE"],
+      "category": "entrance-engineering",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "range", "minWidth": 200, "minHeight": 260, "maxWidth": 530, "maxHeight": 690, "unit": "px", "physical": { "width": 3.5, "height": 4.5, "unit": "cm" } },
+      "fileSize": { "minKB": 5, "maxKB": 600 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Face covers about 60-70% of the image", "Both ears visible, no cap, hat or sunglasses", "Taken recently (about 3 months)"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://news.kollegeapply.com/news/gate-2027-photo-size-signature-size-live-photo-webcam",
+          "https://www.pw.live/gate/exams/gate-2027-form-fill-up-guide",
+          "https://gate2027.iitm.ac.in/photograph_and_signature"
+        ],
+        "notes": "GATE 2027 is run by IIT Madras. A GATE 2026 page (IIT Guwahati) quotes a different pixel range (240x320 to 480x640), so ranges change by year. Max KB differs on one site (200 KB). Read the official page."
+      }
+    },
+    {
+      "id": "gate-signature",
+      "appliesTo": ["GATE"],
+      "category": "entrance-engineering",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "aspectRange", "aspectHeightToWidthMin": 2.75, "aspectHeightToWidthMax": 3.75, "note": "height : width = 1 : R, R between 2.75 and 3.75" },
+      "fileSize": { "minKB": 3, "maxKB": 300 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Signature should cover about 70-80% of the image after cropping", "Black or dark blue ink on white paper"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://gate2027.iitm.ac.in/photograph_and_signature",
+          "https://www.pw.live/gate/exams/gate-2027-form-fill-up-guide",
+          "https://www.selectyouruniversity.com/blog/gate-photo-signature-guidelines"
+        ],
+        "notes": "The aspect ratio rule appears on the official GATE 2027 page. The 3-300 KB range comes from coaching sites. Other sites say PNG allowed or 10-200 KB, which conflicts."
+      }
+    },
+    {
+      "id": "cat-photo",
+      "appliesTo": ["CAT"],
+      "category": "entrance-management",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": {
+        "mode": "disputed",
+        "options": [
+          { "width": 30, "height": 45, "unit": "mm" },
+          { "width": 1200, "height": 1200, "unit": "px", "dpi": 150 }
+        ]
+      },
+      "fileSize": { "minKB": null, "maxKB": 80 },
+      "background": "white",
+      "dpi": 150,
+      "rules": ["Recent coloured photo", "Both ears visible, no cap or sunglasses", "No selfies"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.careers360.com/mba/articles/cat-2026-photo-signature-specifications",
+          "https://collegedunia.com/articles/e-242-cat-2026-documents-upload-guidelines",
+          "https://catking.in/blog/cat-2026-photo-correction"
+        ],
+        "notes": "Max 80 KB JPEG agrees. Dimensions conflict: 30x45 mm vs 1200x1200 px. Some pages show a 10 or 20 KB minimum."
+      }
+    },
+    {
+      "id": "cat-signature",
+      "appliesTo": ["CAT"],
+      "category": "entrance-management",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 80, "height": 35, "unit": "mm" },
+      "fileSize": { "minKB": 10, "maxKB": 80 },
+      "background": "white",
+      "dpi": 150,
+      "rules": ["Black or blue ink, running handwriting, white paper"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.careers360.com/mba/articles/cat-2026-photo-signature-specifications",
+          "https://collegedunia.com/articles/e-242-cat-2026-documents-upload-guidelines",
+          "https://catking.in/public/cat-2026-signature-correction"
+        ],
+        "notes": "Max 80 KB and 80x35 mm agree. Minimum is 10 KB on one site and 20 KB 'to be safe' on another."
+      }
+    },
+    {
+      "id": "clat-photo",
+      "appliesTo": ["CLAT UG", "CLAT PG"],
+      "category": "entrance-law",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 200, "height": 230, "unit": "px" },
+      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "background": "light",
+      "dpi": null,
+      "rules": ["Recent passport-size colour photo", "No cap or dark glasses"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.pw.live/law/exams/clat-photo-size-and-signature",
+          "https://getmyuni.com/exams/clat-photo-size-guidelines",
+          "https://www.careers360.com/question-clat-pg-2026-application-form-fill-up-mai-photo-and-signature-requirement-ka-criteria"
+        ],
+        "notes": "Your earlier paste mentioned a 500 KB portal ceiling. We could not confirm it."
+      }
+    },
+    {
+      "id": "clat-signature",
+      "appliesTo": ["CLAT UG", "CLAT PG"],
+      "category": "entrance-law",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "preferred", "width": 140, "height": 60, "unit": "px" },
+      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Black ink on white paper"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.pw.live/law/exams/clat-photo-size-and-signature",
+          "https://www.toprankers.com/clat-photo-size-signature",
+          "https://getmyuni.com/exams/clat-photo-size-guidelines"
+        ],
+        "notes": ""
+      }
+    },
+    {
+      "id": "upsc-photo",
+      "appliesTo": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"],
+      "category": "civil-services",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "unspecified", "note": "Some sources say 3.5 x 4.5 cm, one says 350x350 px. No confirmed pixel rule." },
+      "fileSize": { "minKB": 20, "maxKB": 200, "alternativeMaxKB": 300 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["File named 'photo'", "Face covers about 75% of the image", "UPSC 2026 also captures a live photo and the upload must match it"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://vajiramandravi.com/upsc-exam/upsc-photo-and-signature-guidelines/",
+          "https://www.visionias.in/blog/english/upsc-new-photo-signature-rules-2026-dos-and-donts",
+          "https://pwonlyias.com/instruction-for-filling-upsc-application-form-2026/",
+          "https://iformat.io/blog/upsc-photo-signature-size-requirements-2026"
+        ],
+        "notes": "Max is 200 KB on four sites and 300 KB on three others. Min 20 KB agrees. Check the current UPSC notice."
+      }
+    },
+    {
+      "id": "upsc-signature",
+      "appliesTo": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"],
+      "category": "civil-services",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "range", "minWidth": 350, "maxWidth": 500, "unit": "px", "note": "Image holds three signatures on one sheet. Height rule not stated." },
+      "fileSize": { "minKB": 20, "maxKB": 100 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Three signatures scanned together in one image", "Black ink, plain white paper", "File named 'signature'"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.visionias.in/blog/english/upsc-new-photo-signature-rules-2026-dos-and-donts",
+          "https://vajiramandravi.com/upsc-exam/upsc-photo-and-signature-guidelines/",
+          "https://pwonlyias.com/instruction-for-filling-upsc-application-form-2026/"
+        ],
+        "notes": "Other sites list 3.5 x 1.5 cm or 350x150 px with different KB limits. The three-signature format is the one that matters."
+      }
+    },
+    {
+      "id": "neet-passport-photo",
+      "appliesTo": ["NEET UG"],
+      "category": "entrance-medical",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 2.5, "height": 3.5, "unit": "in", "dpi": 72, "note": "Another source says 3.5 x 4.5 cm" },
+      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "background": "white",
+      "dpi": 72,
+      "rules": ["About 80% face coverage, ears visible", "No cap or goggles", "Taken after 1 Jan 2026", "NEET 2026 also added live photo capture with Aadhaar eKYC"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://medicine.careers360.com/articles/neet-photo-requirements-2026",
+          "https://www.pw.live/neet/exams/neet-2026-photo-and-signature-guideline",
+          "https://collegedunia.com/news/e-457-neet-photosize-and-signature-details"
+        ],
+        "notes": "10-200 KB agrees on all sources. Check whether live capture replaces the upload for the cycle you target."
+      }
+    },
+    {
+      "id": "neet-postcard-photo",
+      "appliesTo": ["NEET UG"],
+      "category": "entrance-medical",
+      "country": "IN",
+      "docType": "postcard-photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 4, "height": 6, "unit": "in" },
+      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Name and date of photo printed on it", "Same photo as passport size"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://www.pw.live/neet/exams/postcard-size-photo-for-neet",
+          "https://testbook.com/news/neet-postcard-size-photo/",
+          "https://medicine.careers360.com/articles/postcard-size-photo-for-neet-2026"
+        ],
+        "notes": ""
+      }
+    },
+    {
+      "id": "neet-signature",
+      "appliesTo": ["NEET UG"],
+      "category": "entrance-medical",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "approx", "width": 2.5, "height": 3.5, "unit": "in", "note": "Only on some sites. Treat as unconfirmed." },
+      "fileSize": { "minKB": 4, "maxKB": 30, "alternativeRange": { "minKB": 10, "maxKB": 100 } },
+      "background": "white",
+      "dpi": null,
+      "rules": ["Black ink, running handwriting, no capital letters"],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://medicine.careers360.com/articles/neet-photo-requirements-2026",
+          "https://www.pw.live/neet/exams/neet-2026-photo-and-signature-guideline",
+          "https://collegedunia.com/news/e-457-neet-photosize-and-signature-details",
+          "https://www.vedantu.com/neet/photo-size-postcard-format"
+        ],
+        "notes": "4-30 KB (Careers360, PW) vs 10-100 KB (Collegedunia, Vedantu). A third PW page says 10-200 KB. Must be settled from the NTA bulletin."
+      }
+    },
+    {
+      "id": "jee-main-photo",
+      "appliesTo": ["JEE Main"],
+      "category": "entrance-engineering",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "unspecified" },
+      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["File named 'Photograph'", "Polaroid and computer-generated photos not accepted"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://engineering.careers360.com/articles/jee-main-photo-and-signature-guidelines",
+          "https://articles.findmycollege.com/news/met-2027-photo-and-signature-guidelines-key-upload-requirements-for-registration/"
+        ],
+        "notes": "Both sources say the limit was reduced to 200 KB this cycle."
+      }
+    },
+    {
+      "id": "jee-main-signature",
+      "appliesTo": ["JEE Main"],
+      "category": "entrance-engineering",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "unspecified" },
+      "fileSize": { "minKB": 10, "maxKB": 100 },
+      "background": "white",
+      "dpi": null,
+      "rules": ["White background"],
+      "verification": {
+        "status": "cross_checked",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": [
+          "https://engineering.careers360.com/articles/jee-main-photo-and-signature-guidelines",
+          "https://articles.findmycollege.com/news/met-2027-photo-and-signature-guidelines-key-upload-requirements-for-registration/"
+        ],
+        "notes": "Raised from 50 KB to 100 KB per both sources."
+      }
+    },
+    {
+      "id": "cuet-photo",
+      "appliesTo": ["CUET UG"],
+      "category": "entrance-university",
+      "country": "IN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "unspecified" },
+      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "background": "white",
+      "dpi": 200,
+      "rules": ["About 80% face visible including ears, no mask", "File named 'Photo'"],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": ["https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"],
+        "notes": "Single source."
+      }
+    },
+    {
+      "id": "cuet-signature",
+      "appliesTo": ["CUET UG"],
+      "category": "entrance-university",
+      "country": "IN",
+      "docType": "signature",
+      "captureMode": "upload",
+      "format": ["image/jpeg"],
+      "dimensions": { "mode": "unspecified" },
+      "fileSize": { "minKB": 4, "maxKB": 50, "note": "The same page shows both 10-50 KB and 4-50 KB" },
+      "background": "white",
+      "dpi": 200,
+      "rules": [],
+      "verification": {
+        "status": "disputed",
+        "lastChecked": "2026-12-10",
+        "lastVerified": null,
+        "sources": ["https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"],
+        "notes": "The one source disagrees with itself on the minimum."
+      }
+    }
+  ]
+}
