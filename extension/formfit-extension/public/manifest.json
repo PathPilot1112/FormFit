@@ -1,0 +1,9 @@
+{
+    "manifest_version": 3,
+    "name":"FormFit",
+    "version" : "1.0",
+    "description": "FormFit is a Chrome extension that helps you when you want to fill exam form and need the correct dimesion, size and quality of your photgraph and signature in a simple click. No need to jump from different sites, and checking if its good, re iterate and stuff",
+    "action":{
+        "default_popup": "index.html"
+    }
+}
