@@ -1,9 +1,12 @@
 {
-    "manifest_version": 3,
-    "name":"FormFit",
-    "version" : "1.0",
-    "description": "FormFit is a Chrome extension that helps you when you want to fill exam form and need the correct dimesion, size and quality of your photgraph and signature in a simple click. No need to jump from different sites, and checking if its good, re iterate and stuff",
-    "action":{
-        "default_popup": "index.html"
-    }
+  "manifest_version": 3,
+  "name": "FormFit",
+  "version": "1.0",
+  "description": "Compress and crop exam photos and signatures to the exact size rules of SSC, banking, UPSC, NEET, GATE and more.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "FormFit"
+  },
+  "permissions": ["identity", "storage"],
+  "host_permissions": ["https://*.supabase.co/*"]
 }

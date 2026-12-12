@@ -1,6 +1,28 @@
+/* Fonts used on the FormFit website */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* Colours and fonts copied from the website's tailwind.config.js */
+@theme {
+  --color-brand: #004352;
+  --color-brand-soft: #0f5c6e;
+  --color-accent: #e07a5f;
+  --color-paper: #f8f9fb;
+  --color-ink: #191c1d;
+  --color-muted: #40484b;
+  --color-line: #bfc8cc;
+  --color-mist: #eceeef;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* The extension popup is a fixed-width card. */
 body {
-  width: 320px;
+  width: 360px;
   margin: 0;
+  background: var(--color-paper);
+  font-family: var(--font-body);
+  color: var(--color-ink);
 }
