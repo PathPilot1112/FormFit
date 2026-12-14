@@ -1,0 +1,5 @@
+project_id = "formfit"
+
+# The function verifies the user's Supabase token itself.
+[functions.check-usage]
+verify_jwt = true
