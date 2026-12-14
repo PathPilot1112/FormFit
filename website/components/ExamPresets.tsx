@@ -9,28 +9,33 @@ import {
   describeFormat,
   docTypeLabels,
   examCount,
+  freeExams,
   getCategory,
+  isFreeExam,
   presetCount,
   presetsForExam,
-  statusLegend,
-  statusMeta,
   type ExamPreset,
 } from '@/lib/exam-presets';
+import { useAuth } from '@/lib/auth-context';
 
 function PresetCard({
   preset,
   exam,
+  locked,
 }: {
   preset: ExamPreset;
   exam: string;
+  locked: boolean;
 }) {
-  const status = statusMeta[preset.verification.status];
   const sizeDetail = describeFileSizeDetail(preset);
   const isLive = preset.captureMode === 'live';
 
   return (
-    <article className="bg-light-surface-container-low p-6 rounded-sm flex flex-col justify-between gap-5 h-full">
-      <div className="flex flex-col gap-4">
+    <article className="bg-light-surface-container-low p-6 rounded-sm flex flex-col justify-between gap-5 h-full relative overflow-hidden">
+      <div
+        className={`flex flex-col gap-4 ${locked ? 'blur-[4px] select-none' : ''}`}
+        aria-hidden={locked}
+      >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-sm uppercase tracking-wider text-light-primary">
@@ -40,13 +45,6 @@ function PresetCard({
               {exam}
             </h3>
           </div>
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 ${status.badge}`}
-            title={statusLegend[preset.verification.status]}
-          >
-            <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} aria-hidden="true" />
-            <span className="font-label text-label-sm">{status.label}</span>
-          </span>
         </div>
 
         {isLive ? (
@@ -100,6 +98,13 @@ function PresetCard({
           </dl>
         )}
 
+        {preset.dimensions?.note ? (
+          <p className="bg-light-tertiary-container text-light-on-tertiary-container px-3 py-2 rounded-sm font-body text-label-sm text-pretty">
+            <span className="font-label">Important: </span>
+            {preset.dimensions.note}
+          </p>
+        ) : null}
+
         {preset.rules.length ? (
           <ul className="flex flex-col gap-2">
             {preset.rules.map((rule) => (
@@ -118,34 +123,29 @@ function PresetCard({
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-2 border-t border-light-outline-variant pt-4">
-        {preset.verification.notes ? (
-          <p className="font-body text-label-sm text-light-on-surface-variant text-pretty">
-            {preset.verification.notes}
-          </p>
-        ) : null}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="font-label text-label-sm text-light-on-surface-variant">
-            Checked {preset.verification.lastChecked}
+      {locked ? (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-light-surface-container-low/60 px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent text-on-accent px-3 py-1 font-label text-label-sm">
+            Pro preset
           </span>
-          {preset.verification.sources.length ? (
-            <a
-              href={preset.verification.sources[0]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-sm text-light-primary underline underline-offset-2 hover:text-light-primary-container"
-            >
-              {preset.verification.sources.length} source
-              {preset.verification.sources.length > 1 ? 's' : ''}
-            </a>
-          ) : null}
+          <p className="font-title text-title-md text-light-on-surface">
+            {exam} opens on Pro
+          </p>
+          <a
+            href="/#pricing"
+            className="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-primary-container px-5 py-2.5 rounded-full font-label text-label-sm transition-colors"
+          >
+            See pricing
+          </a>
         </div>
-      </div>
+      ) : null}
     </article>
   );
 }
 
 export default function ExamPresets() {
+  const { plan } = useAuth();
+  const isPro = plan?.code === 'pro' || plan?.code === 'pro_yearly';
   const [categoryId, setCategoryId] = useState(categories[0].id);
   const [examByCategory, setExamByCategory] = useState<Record<string, string>>(
     () =>
@@ -167,9 +167,9 @@ export default function ExamPresets() {
               Built-in exam requirements
             </h2>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Every preset below is mapped from the FormFit requirements dataset:
-              dimensions, file size, format, capture mode and how well each number
-              is sourced.
+              Dimensions, file size, format and capture mode for exam forms in
+              India and abroad. Free accounts open {freeExams.join(', ')}. Pro
+              opens every exam.
             </p>
           </div>
 
@@ -178,27 +178,6 @@ export default function ExamPresets() {
               {presetCount()} presets · {examCount()} exams · {categories.length}{' '}
               categories
             </span>
-            <div className="flex flex-wrap gap-2">
-              {(
-                Object.keys(statusMeta) as Array<
-                  keyof typeof statusMeta
-                >
-              ).map((key) => (
-                <span
-                  key={key}
-                  title={statusLegend[key]}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${statusMeta[key].badge}`}
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${statusMeta[key].dot}`}
-                    aria-hidden="true"
-                  />
-                  <span className="font-label text-label-sm">
-                    {statusMeta[key].label}
-                  </span>
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -273,18 +252,18 @@ export default function ExamPresets() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {activePresets.map((preset) => (
-            <PresetCard key={preset.id} preset={preset} exam={activeExam} />
+            <PresetCard
+              key={preset.id}
+              preset={preset}
+              exam={activeExam}
+              locked={!isPro && !isFreeExam(activeExam)}
+            />
           ))}
         </div>
 
         <p className="font-body text-label-sm text-light-on-surface-variant max-w-3xl text-pretty">
-          All cards are generated from{' '}
-          <code className="font-mono text-[11px] bg-light-surface-container px-1.5 py-0.5 rounded-sm">
-            data/exam-presets.json
-          </code>
-          . Status reflects public coaching and news sources checked on the date
-          shown. No preset is marked verified against an official notice yet, so
-          confirm the final numbers on the official portal before you submit.
+          Exam rules can change. Confirm the final numbers on the official exam
+          portal before you submit your form.
         </p>
       </div>
     </section>

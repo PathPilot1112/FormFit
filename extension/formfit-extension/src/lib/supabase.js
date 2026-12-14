@@ -9,7 +9,13 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 // security check stay switched off until they are added.
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
-export const FUNCTIONS_URL = url ? `${url}/functions/v1` : '';
+// The website API that checks the plan limits.
+// See website/.env.example (VITE_API_URL in the extension .env).
+const apiUrl = import.meta.env.VITE_API_URL ?? '';
+
+export const API_URL = apiUrl.replace(/\/+$/, '');
+
+export const isUsageConfigured = Boolean(API_URL && isSupabaseConfigured);
 
 export const supabase = isSupabaseConfigured
   ? createClient(url, anonKey, {

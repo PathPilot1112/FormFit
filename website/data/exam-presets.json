@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedOn": "2026-12-10",
+  "generatedOn": "2026-12-14",
   "statusLegend": {
     "cross_checked": "2 or more independent coaching/news sites agree. Official notice NOT yet read by us.",
     "disputed": "Sources disagree on at least one number. Do not publish until checked against the official notice.",
@@ -8,21 +8,133 @@
     "verified": "Matched against the official notice by a human. Reserved: no preset has this yet."
   },
   "categories": [
-    { "id": "government-jobs", "label": "Government Jobs (SSC)", "exams": ["SSC CGL", "SSC CHSL", "SSC GD"] },
-    { "id": "railways", "label": "Railways (RRB)", "exams": ["RRB NTPC"] },
-    { "id": "banking", "label": "Banking", "exams": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"] },
-    { "id": "civil-services", "label": "Civil Services and Defence (UPSC)", "exams": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"] },
-    { "id": "entrance-engineering", "label": "Engineering Entrance", "exams": ["GATE", "JEE Main"] },
-    { "id": "entrance-medical", "label": "Medical Entrance", "exams": ["NEET UG"] },
-    { "id": "entrance-management", "label": "Management Entrance", "exams": ["CAT"] },
-    { "id": "entrance-law", "label": "Law Entrance", "exams": ["CLAT UG", "CLAT PG"] },
-    { "id": "entrance-university", "label": "University Entrance", "exams": ["CUET UG"] }
+    {
+      "id": "government-jobs",
+      "label": "Government Jobs (SSC)",
+      "exams": [
+        "SSC CGL",
+        "SSC CHSL",
+        "SSC GD"
+      ]
+    },
+    {
+      "id": "railways",
+      "label": "Railways (RRB)",
+      "exams": [
+        "RRB NTPC"
+      ]
+    },
+    {
+      "id": "banking",
+      "label": "Banking",
+      "exams": [
+        "IBPS PO",
+        "IBPS Clerk",
+        "IBPS SO",
+        "IBPS RRB",
+        "SBI PO",
+        "SBI Clerk",
+        "SBI CBO"
+      ]
+    },
+    {
+      "id": "civil-services",
+      "label": "Civil Services and Defence (UPSC)",
+      "exams": [
+        "UPSC CSE",
+        "UPSC NDA",
+        "UPSC CDS",
+        "UPSC CAPF"
+      ]
+    },
+    {
+      "id": "entrance-engineering",
+      "label": "Engineering Entrance",
+      "exams": [
+        "GATE",
+        "JEE Main"
+      ]
+    },
+    {
+      "id": "entrance-medical",
+      "label": "Medical Entrance",
+      "exams": [
+        "NEET UG"
+      ]
+    },
+    {
+      "id": "entrance-management",
+      "label": "Management Entrance",
+      "exams": [
+        "CAT"
+      ]
+    },
+    {
+      "id": "entrance-law",
+      "label": "Law Entrance",
+      "exams": [
+        "CLAT UG",
+        "CLAT PG"
+      ]
+    },
+    {
+      "id": "entrance-university",
+      "label": "University Entrance",
+      "exams": [
+        "CUET UG"
+      ]
+    },
+    {
+      "id": "international",
+      "label": "Foreign Exams and Visas",
+      "exams": [
+        "US DS-160 Visa",
+        "US Passport",
+        "US Green Card Lottery",
+        "UK Passport",
+        "UK Standard Visitor Visa",
+        "Schengen Visa",
+        "Canada Passport",
+        "Canada Visa (IMM 5257)",
+        "Australia Passport",
+        "Australia Student Visa (500)",
+        "New Zealand Passport",
+        "Ireland Visa",
+        "Germany Passport",
+        "France Visa",
+        "Italy Passport",
+        "Japan Visa",
+        "Japan Passport",
+        "China Visa",
+        "UAE Visa",
+        "Saudi Visa",
+        "Qatar Visa",
+        "Singapore Passport",
+        "Malaysia Visa",
+        "Thailand Visa",
+        "South Korea Visa",
+        "Hong Kong Visa",
+        "Taiwan Visa",
+        "Nigeria Passport",
+        "Kenya eTA",
+        "South Africa Visa"
+      ]
+    }
   ],
-  "docTypes": ["photo", "postcard-photo", "signature", "thumb-impression", "handwritten-declaration"],
+  "docTypes": [
+    "photo",
+    "postcard-photo",
+    "signature",
+    "thumb-impression",
+    "handwritten-declaration"
+  ],
   "presets": [
     {
       "id": "ssc-live-photo",
-      "appliesTo": ["SSC CGL", "SSC CHSL"],
+      "appliesTo": [
+        "SSC CGL",
+        "SSC CHSL"
+      ],
       "category": "government-jobs",
       "country": "IN",
       "docType": "photo",
@@ -31,7 +143,10 @@
       "dimensions": null,
       "fileSize": null,
       "background": "light",
-      "rules": ["Photo is captured live through webcam or mobile camera inside the application", "No cap, mask or glasses"],
+      "rules": [
+        "Photo is captured live through webcam or mobile camera inside the application",
+        "No cap, mask or glasses"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -45,24 +160,44 @@
     },
     {
       "id": "ssc-cgl-chsl-signature",
-      "appliesTo": ["SSC CGL", "SSC CHSL"],
+      "appliesTo": [
+        "SSC CGL",
+        "SSC CHSL"
+      ],
       "category": "government-jobs",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
+      "format": [
+        "image/jpeg"
+      ],
       "dimensions": {
         "mode": "approx",
-        "width": 6.0,
-        "height": 2.0,
+        "width": 6,
+        "height": 2,
         "unit": "cm",
-        "alternatives": [{ "width": 4.0, "height": 2.0, "unit": "cm" }],
-        "suggestedPx": { "width": 140, "height": 60 }
+        "alternatives": [
+          {
+            "width": 4,
+            "height": 2,
+            "unit": "cm"
+          }
+        ],
+        "suggestedPx": {
+          "width": 140,
+          "height": 60
+        }
       },
-      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 20
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Black ink on plain white paper", "Running handwriting, not capital letters"],
+      "rules": [
+        "Black ink on plain white paper",
+        "Running handwriting, not capital letters"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
@@ -78,59 +213,134 @@
     },
     {
       "id": "ssc-gd-photo",
-      "appliesTo": ["SSC GD"],
+      "appliesTo": [
+        "SSC GD"
+      ],
       "category": "government-jobs",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 3.5, "height": 4.5, "unit": "cm", "suggestedPx": { "width": 200, "height": 230 } },
-      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 3.5,
+        "height": 4.5,
+        "unit": "cm",
+        "suggestedPx": {
+          "width": 200,
+          "height": 230
+        }
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 50
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Recent coloured passport-size photo"],
+      "rules": [
+        "Recent coloured passport-size photo"
+      ],
       "verification": {
         "status": "unverified",
         "lastChecked": "2026-12-10",
         "lastVerified": null,
-        "sources": ["https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size", "https://testbook.com/news/ssc-gd-signature-photo-size/"],
+        "sources": [
+          "https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size",
+          "https://testbook.com/news/ssc-gd-signature-photo-size/"
+        ],
         "notes": "Coaching sites only. CGL/CHSL moved to live capture in 2026, so check whether the current GD notice also does."
       }
     },
     {
       "id": "ssc-gd-signature",
-      "appliesTo": ["SSC GD"],
+      "appliesTo": [
+        "SSC GD"
+      ],
       "category": "government-jobs",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 4.0, "height": 2.0, "unit": "cm", "alternatives": [{ "width": 6.0, "height": 2.0, "unit": "cm" }], "suggestedPx": { "width": 140, "height": 60 } },
-      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 4,
+        "height": 2,
+        "unit": "cm",
+        "alternatives": [
+          {
+            "width": 6,
+            "height": 2,
+            "unit": "cm"
+          }
+        ],
+        "suggestedPx": {
+          "width": 140,
+          "height": 60
+        }
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 20
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Black ink, running handwriting"],
+      "rules": [
+        "Black ink, running handwriting"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
         "lastVerified": null,
-        "sources": ["https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size", "https://testbook.com/news/ssc-gd-signature-photo-size/"],
+        "sources": [
+          "https://www.adda247.com/exams/ssc/ssc-gd-photo-and-signature-size",
+          "https://testbook.com/news/ssc-gd-signature-photo-size/"
+        ],
         "notes": "Sources split between 4 x 2 cm and 6 x 2 cm. KB window agrees."
       }
     },
     {
       "id": "bank-photo",
-      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "appliesTo": [
+        "IBPS PO",
+        "IBPS Clerk",
+        "IBPS SO",
+        "IBPS RRB",
+        "SBI PO",
+        "SBI Clerk",
+        "SBI CBO"
+      ],
       "category": "banking",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 200, "height": 230, "unit": "px", "physical": { "width": 3.5, "height": 4.5, "unit": "cm" } },
-      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 200,
+        "height": 230,
+        "unit": "px",
+        "physical": {
+          "width": 3.5,
+          "height": 4.5,
+          "unit": "cm"
+        }
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 50
+      },
       "background": "light",
       "dpi": null,
-      "rules": ["Recent coloured passport-style photo", "Face clearly visible, no sunglasses or cap"],
+      "rules": [
+        "Recent coloured passport-style photo",
+        "Face clearly visible, no sunglasses or cap"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -146,17 +356,38 @@
     },
     {
       "id": "bank-signature",
-      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "appliesTo": [
+        "IBPS PO",
+        "IBPS Clerk",
+        "IBPS SO",
+        "IBPS RRB",
+        "SBI PO",
+        "SBI Clerk",
+        "SBI CBO"
+      ],
       "category": "banking",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 140, "height": 60, "unit": "px" },
-      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 140,
+        "height": 60,
+        "unit": "px"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 20
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Black ink on white paper", "Capital letters not accepted"],
+      "rules": [
+        "Black ink on white paper",
+        "Capital letters not accepted"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -171,17 +402,44 @@
     },
     {
       "id": "bank-thumb-impression",
-      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "appliesTo": [
+        "IBPS PO",
+        "IBPS Clerk",
+        "IBPS SO",
+        "IBPS RRB",
+        "SBI PO",
+        "SBI Clerk",
+        "SBI CBO"
+      ],
       "category": "banking",
       "country": "IN",
       "docType": "thumb-impression",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 240, "height": 240, "unit": "px", "dpi": 200, "physical": { "width": 3, "height": 3, "unit": "cm" } },
-      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 240,
+        "height": 240,
+        "unit": "px",
+        "dpi": 200,
+        "physical": {
+          "width": 3,
+          "height": 3,
+          "unit": "cm"
+        }
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 50
+      },
       "background": "white",
       "dpi": 200,
-      "rules": ["Left thumb, black or blue ink, on white paper", "Right thumb allowed if left is unavailable (per SBI notice)"],
+      "rules": [
+        "Left thumb, black or blue ink, on white paper",
+        "Right thumb allowed if left is unavailable (per SBI notice)"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -196,17 +454,46 @@
     },
     {
       "id": "bank-handwritten-declaration",
-      "appliesTo": ["IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB", "SBI PO", "SBI Clerk", "SBI CBO"],
+      "appliesTo": [
+        "IBPS PO",
+        "IBPS Clerk",
+        "IBPS SO",
+        "IBPS RRB",
+        "SBI PO",
+        "SBI Clerk",
+        "SBI CBO"
+      ],
       "category": "banking",
       "country": "IN",
       "docType": "handwritten-declaration",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 800, "height": 400, "unit": "px", "dpi": 200, "physical": { "width": 10, "height": 5, "unit": "cm" } },
-      "fileSize": { "minKB": 50, "maxKB": 100 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 800,
+        "height": 400,
+        "unit": "px",
+        "dpi": 200,
+        "physical": {
+          "width": 10,
+          "height": 5,
+          "unit": "cm"
+        }
+      },
+      "fileSize": {
+        "minKB": 50,
+        "maxKB": 100
+      },
       "background": "white",
       "dpi": 200,
-      "rules": ["Black pen on white paper, no cutting or correction", "English only", "Not in capital letters", "Copy the exact declaration text from the notice"],
+      "rules": [
+        "Black pen on white paper, no cutting or correction",
+        "English only",
+        "Not in capital letters",
+        "Copy the exact declaration text from the notice"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -221,7 +508,9 @@
     },
     {
       "id": "rrb-ntpc-photo-live",
-      "appliesTo": ["RRB NTPC"],
+      "appliesTo": [
+        "RRB NTPC"
+      ],
       "category": "railways",
       "country": "IN",
       "docType": "photo",
@@ -230,7 +519,10 @@
       "dimensions": null,
       "fileSize": null,
       "background": "light",
-      "rules": ["CEN 06/2026 and CEN 07/2026: photo captured live via webcam or phone", "Do not photograph an old printed photo"],
+      "rules": [
+        "CEN 06/2026 and CEN 07/2026: photo captured live via webcam or phone",
+        "Do not photograph an old printed photo"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -244,17 +536,33 @@
     },
     {
       "id": "rrb-ntpc-signature",
-      "appliesTo": ["RRB NTPC"],
+      "appliesTo": [
+        "RRB NTPC"
+      ],
       "category": "railways",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "min", "width": 140, "height": 60, "unit": "px" },
-      "fileSize": { "minKB": 30, "maxKB": 49 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "min",
+        "width": 140,
+        "height": 60,
+        "unit": "px"
+      },
+      "fileSize": {
+        "minKB": 30,
+        "maxKB": 49
+      },
       "background": "white",
       "dpi": 100,
-      "rules": ["Black ink running handwriting on white paper", "Scan at 100 DPI or higher", "Aim for 35-45 KB to stay safely inside the window"],
+      "rules": [
+        "Black ink running handwriting on white paper",
+        "Scan at 100 DPI or higher",
+        "Aim for 35-45 KB to stay safely inside the window"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -269,17 +577,40 @@
     },
     {
       "id": "gate-photo",
-      "appliesTo": ["GATE"],
+      "appliesTo": [
+        "GATE"
+      ],
       "category": "entrance-engineering",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "range", "minWidth": 200, "minHeight": 260, "maxWidth": 530, "maxHeight": 690, "unit": "px", "physical": { "width": 3.5, "height": 4.5, "unit": "cm" } },
-      "fileSize": { "minKB": 5, "maxKB": 600 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "range",
+        "minWidth": 200,
+        "minHeight": 260,
+        "maxWidth": 530,
+        "maxHeight": 690,
+        "unit": "px",
+        "physical": {
+          "width": 3.5,
+          "height": 4.5,
+          "unit": "cm"
+        }
+      },
+      "fileSize": {
+        "minKB": 5,
+        "maxKB": 600
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Face covers about 60-70% of the image", "Both ears visible, no cap, hat or sunglasses", "Taken recently (about 3 months)"],
+      "rules": [
+        "Face covers about 60-70% of the image",
+        "Both ears visible, no cap, hat or sunglasses",
+        "Taken recently (about 3 months)"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -294,17 +625,32 @@
     },
     {
       "id": "gate-signature",
-      "appliesTo": ["GATE"],
+      "appliesTo": [
+        "GATE"
+      ],
       "category": "entrance-engineering",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "aspectRange", "aspectHeightToWidthMin": 2.75, "aspectHeightToWidthMax": 3.75, "note": "height : width = 1 : R, R between 2.75 and 3.75" },
-      "fileSize": { "minKB": 3, "maxKB": 300 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "aspectRange",
+        "aspectHeightToWidthMin": 2.75,
+        "aspectHeightToWidthMax": 3.75,
+        "note": "height : width = 1 : R, R between 2.75 and 3.75"
+      },
+      "fileSize": {
+        "minKB": 3,
+        "maxKB": 300
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Signature should cover about 70-80% of the image after cropping", "Black or dark blue ink on white paper"],
+      "rules": [
+        "Signature should cover about 70-80% of the image after cropping",
+        "Black or dark blue ink on white paper"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -319,23 +665,43 @@
     },
     {
       "id": "cat-photo",
-      "appliesTo": ["CAT"],
+      "appliesTo": [
+        "CAT"
+      ],
       "category": "entrance-management",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
+      "format": [
+        "image/jpeg"
+      ],
       "dimensions": {
         "mode": "disputed",
         "options": [
-          { "width": 30, "height": 45, "unit": "mm" },
-          { "width": 1200, "height": 1200, "unit": "px", "dpi": 150 }
+          {
+            "width": 30,
+            "height": 45,
+            "unit": "mm"
+          },
+          {
+            "width": 1200,
+            "height": 1200,
+            "unit": "px",
+            "dpi": 150
+          }
         ]
       },
-      "fileSize": { "minKB": null, "maxKB": 80 },
+      "fileSize": {
+        "minKB": null,
+        "maxKB": 80
+      },
       "background": "white",
       "dpi": 150,
-      "rules": ["Recent coloured photo", "Both ears visible, no cap or sunglasses", "No selfies"],
+      "rules": [
+        "Recent coloured photo",
+        "Both ears visible, no cap or sunglasses",
+        "No selfies"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
@@ -350,17 +716,31 @@
     },
     {
       "id": "cat-signature",
-      "appliesTo": ["CAT"],
+      "appliesTo": [
+        "CAT"
+      ],
       "category": "entrance-management",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 80, "height": 35, "unit": "mm" },
-      "fileSize": { "minKB": 10, "maxKB": 80 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 80,
+        "height": 35,
+        "unit": "mm"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 80
+      },
       "background": "white",
       "dpi": 150,
-      "rules": ["Black or blue ink, running handwriting, white paper"],
+      "rules": [
+        "Black or blue ink, running handwriting, white paper"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
@@ -375,17 +755,33 @@
     },
     {
       "id": "clat-photo",
-      "appliesTo": ["CLAT UG", "CLAT PG"],
+      "appliesTo": [
+        "CLAT UG",
+        "CLAT PG"
+      ],
       "category": "entrance-law",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 200, "height": 230, "unit": "px" },
-      "fileSize": { "minKB": 20, "maxKB": 50 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 200,
+        "height": 230,
+        "unit": "px"
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 50
+      },
       "background": "light",
       "dpi": null,
-      "rules": ["Recent passport-size colour photo", "No cap or dark glasses"],
+      "rules": [
+        "Recent passport-size colour photo",
+        "No cap or dark glasses"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -400,17 +796,32 @@
     },
     {
       "id": "clat-signature",
-      "appliesTo": ["CLAT UG", "CLAT PG"],
+      "appliesTo": [
+        "CLAT UG",
+        "CLAT PG"
+      ],
       "category": "entrance-law",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "preferred", "width": 140, "height": 60, "unit": "px" },
-      "fileSize": { "minKB": 10, "maxKB": 20 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "preferred",
+        "width": 140,
+        "height": 60,
+        "unit": "px"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 20
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Black ink on white paper"],
+      "rules": [
+        "Black ink on white paper"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -425,17 +836,35 @@
     },
     {
       "id": "upsc-photo",
-      "appliesTo": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"],
+      "appliesTo": [
+        "UPSC CSE",
+        "UPSC NDA",
+        "UPSC CDS",
+        "UPSC CAPF"
+      ],
       "category": "civil-services",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "unspecified", "note": "Some sources say 3.5 x 4.5 cm, one says 350x350 px. No confirmed pixel rule." },
-      "fileSize": { "minKB": 20, "maxKB": 200, "alternativeMaxKB": 300 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "unspecified",
+        "note": "Some sources say 3.5 x 4.5 cm, one says 350x350 px. No confirmed pixel rule."
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 200,
+        "alternativeMaxKB": 300
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["File named 'photo'", "Face covers about 75% of the image", "UPSC 2026 also captures a live photo and the upload must match it"],
+      "rules": [
+        "File named 'photo'",
+        "Face covers about 75% of the image",
+        "UPSC 2026 also captures a live photo and the upload must match it"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
@@ -451,17 +880,37 @@
     },
     {
       "id": "upsc-signature",
-      "appliesTo": ["UPSC CSE", "UPSC NDA", "UPSC CDS", "UPSC CAPF"],
+      "appliesTo": [
+        "UPSC CSE",
+        "UPSC NDA",
+        "UPSC CDS",
+        "UPSC CAPF"
+      ],
       "category": "civil-services",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "range", "minWidth": 350, "maxWidth": 500, "unit": "px", "note": "Image holds three signatures on one sheet. Height rule not stated." },
-      "fileSize": { "minKB": 20, "maxKB": 100 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "range",
+        "minWidth": 350,
+        "maxWidth": 500,
+        "unit": "px",
+        "note": "Image holds three signatures on one sheet. Height rule not stated."
+      },
+      "fileSize": {
+        "minKB": 20,
+        "maxKB": 100
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Three signatures scanned together in one image", "Black ink, plain white paper", "File named 'signature'"],
+      "rules": [
+        "Three signatures scanned together in one image",
+        "Black ink, plain white paper",
+        "File named 'signature'"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -476,17 +925,36 @@
     },
     {
       "id": "neet-passport-photo",
-      "appliesTo": ["NEET UG"],
+      "appliesTo": [
+        "NEET UG"
+      ],
       "category": "entrance-medical",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 2.5, "height": 3.5, "unit": "in", "dpi": 72, "note": "Another source says 3.5 x 4.5 cm" },
-      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 2.5,
+        "height": 3.5,
+        "unit": "in",
+        "dpi": 72,
+        "note": "Another source says 3.5 x 4.5 cm"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 200
+      },
       "background": "white",
       "dpi": 72,
-      "rules": ["About 80% face coverage, ears visible", "No cap or goggles", "Taken after 1 Jan 2026", "NEET 2026 also added live photo capture with Aadhaar eKYC"],
+      "rules": [
+        "About 80% face coverage, ears visible",
+        "No cap or goggles",
+        "Taken after 1 Jan 2026",
+        "NEET 2026 also added live photo capture with Aadhaar eKYC"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -501,17 +969,32 @@
     },
     {
       "id": "neet-postcard-photo",
-      "appliesTo": ["NEET UG"],
+      "appliesTo": [
+        "NEET UG"
+      ],
       "category": "entrance-medical",
       "country": "IN",
       "docType": "postcard-photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 4, "height": 6, "unit": "in" },
-      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 4,
+        "height": 6,
+        "unit": "in"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 200
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Name and date of photo printed on it", "Same photo as passport size"],
+      "rules": [
+        "Name and date of photo printed on it",
+        "Same photo as passport size"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -526,17 +1009,36 @@
     },
     {
       "id": "neet-signature",
-      "appliesTo": ["NEET UG"],
+      "appliesTo": [
+        "NEET UG"
+      ],
       "category": "entrance-medical",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "approx", "width": 2.5, "height": 3.5, "unit": "in", "note": "Only on some sites. Treat as unconfirmed." },
-      "fileSize": { "minKB": 4, "maxKB": 30, "alternativeRange": { "minKB": 10, "maxKB": 100 } },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "width": 2.5,
+        "height": 3.5,
+        "unit": "in",
+        "note": "Only on some sites. Treat as unconfirmed."
+      },
+      "fileSize": {
+        "minKB": 4,
+        "maxKB": 30,
+        "alternativeRange": {
+          "minKB": 10,
+          "maxKB": 100
+        }
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["Black ink, running handwriting, no capital letters"],
+      "rules": [
+        "Black ink, running handwriting, no capital letters"
+      ],
       "verification": {
         "status": "disputed",
         "lastChecked": "2026-12-10",
@@ -552,17 +1054,29 @@
     },
     {
       "id": "jee-main-photo",
-      "appliesTo": ["JEE Main"],
+      "appliesTo": [
+        "JEE Main"
+      ],
       "category": "entrance-engineering",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "unspecified" },
-      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "unspecified"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 200
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["File named 'Photograph'", "Polaroid and computer-generated photos not accepted"],
+      "rules": [
+        "File named 'Photograph'",
+        "Polaroid and computer-generated photos not accepted"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -576,17 +1090,28 @@
     },
     {
       "id": "jee-main-signature",
-      "appliesTo": ["JEE Main"],
+      "appliesTo": [
+        "JEE Main"
+      ],
       "category": "entrance-engineering",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "unspecified" },
-      "fileSize": { "minKB": 10, "maxKB": 100 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "unspecified"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 100
+      },
       "background": "white",
       "dpi": null,
-      "rules": ["White background"],
+      "rules": [
+        "White background"
+      ],
       "verification": {
         "status": "cross_checked",
         "lastChecked": "2026-12-10",
@@ -600,35 +1125,59 @@
     },
     {
       "id": "cuet-photo",
-      "appliesTo": ["CUET UG"],
+      "appliesTo": [
+        "CUET UG"
+      ],
       "category": "entrance-university",
       "country": "IN",
       "docType": "photo",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "unspecified" },
-      "fileSize": { "minKB": 10, "maxKB": 200 },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "unspecified"
+      },
+      "fileSize": {
+        "minKB": 10,
+        "maxKB": 200
+      },
       "background": "white",
       "dpi": 200,
-      "rules": ["About 80% face visible including ears, no mask", "File named 'Photo'"],
+      "rules": [
+        "About 80% face visible including ears, no mask",
+        "File named 'Photo'"
+      ],
       "verification": {
         "status": "unverified",
         "lastChecked": "2026-12-10",
         "lastVerified": null,
-        "sources": ["https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"],
+        "sources": [
+          "https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"
+        ],
         "notes": "Single source."
       }
     },
     {
       "id": "cuet-signature",
-      "appliesTo": ["CUET UG"],
+      "appliesTo": [
+        "CUET UG"
+      ],
       "category": "entrance-university",
       "country": "IN",
       "docType": "signature",
       "captureMode": "upload",
-      "format": ["image/jpeg"],
-      "dimensions": { "mode": "unspecified" },
-      "fileSize": { "minKB": 4, "maxKB": 50, "note": "The same page shows both 10-50 KB and 4-50 KB" },
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "unspecified"
+      },
+      "fileSize": {
+        "minKB": 4,
+        "maxKB": 50,
+        "note": "The same page shows both 10-50 KB and 4-50 KB"
+      },
       "background": "white",
       "dpi": 200,
       "rules": [],
@@ -636,8 +1185,1113 @@
         "status": "disputed",
         "lastChecked": "2026-12-10",
         "lastVerified": null,
-        "sources": ["https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"],
+        "sources": [
+          "https://www.pw.live/cuet/exams/how-to-upload-photo-and-signature-on-cuet-form"
+        ],
         "notes": "The one source disagrees with itself on the minimum."
+      }
+    },
+    {
+      "id": "us-ds-160-visa-photo",
+      "appliesTo": [
+        "US DS-160 Visa"
+      ],
+      "category": "international",
+      "country": "US",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 600,
+        "height": 600,
+        "note": "600 x 600 px is the smallest accepted size. Up to 1200 x 1200 also works."
+      },
+      "fileSize": {
+        "maxKB": 240
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "us-passport-photo",
+      "appliesTo": [
+        "US Passport"
+      ],
+      "category": "international",
+      "country": "US",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 600,
+        "height": 600,
+        "physical": {
+          "width": 51,
+          "height": 51,
+          "unit": "mm"
+        }
+      },
+      "fileSize": {
+        "minKB": 54,
+        "maxKB": 10000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "us-green-card-lottery-photo",
+      "appliesTo": [
+        "US Green Card Lottery"
+      ],
+      "category": "international",
+      "country": "US",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 600,
+        "height": 600
+      },
+      "fileSize": {
+        "maxKB": 240
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "uk-passport-photo",
+      "appliesTo": [
+        "UK Passport"
+      ],
+      "category": "international",
+      "country": "GB",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 600,
+        "height": 750,
+        "physical": {
+          "width": 35,
+          "height": 45,
+          "unit": "mm"
+        }
+      },
+      "fileSize": {
+        "minKB": 50,
+        "maxKB": 10000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "uk-standard-visitor-visa-photo",
+      "appliesTo": [
+        "UK Standard Visitor Visa"
+      ],
+      "category": "international",
+      "country": "GB",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 600,
+        "height": 750,
+        "physical": {
+          "width": 35,
+          "height": 45,
+          "unit": "mm"
+        }
+      },
+      "fileSize": {
+        "minKB": 50,
+        "maxKB": 10000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "schengen-visa-photo",
+      "appliesTo": [
+        "Schengen Visa"
+      ],
+      "category": "international",
+      "country": "EU",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "canada-passport-photo",
+      "appliesTo": [
+        "Canada Passport"
+      ],
+      "category": "international",
+      "country": "CA",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 50,
+        "height": 70,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 4000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "canada-visa-imm-5257-photo",
+      "appliesTo": [
+        "Canada Visa (IMM 5257)"
+      ],
+      "category": "international",
+      "country": "CA",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 4000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "australia-passport-photo",
+      "appliesTo": [
+        "Australia Passport"
+      ],
+      "category": "international",
+      "country": "AU",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "australia-student-visa-500-photo",
+      "appliesTo": [
+        "Australia Student Visa (500)"
+      ],
+      "category": "international",
+      "country": "AU",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "new-zealand-passport-photo",
+      "appliesTo": [
+        "New Zealand Passport"
+      ],
+      "category": "international",
+      "country": "NZ",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "ireland-visa-photo",
+      "appliesTo": [
+        "Ireland Visa"
+      ],
+      "category": "international",
+      "country": "IE",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "germany-passport-photo",
+      "appliesTo": [
+        "Germany Passport"
+      ],
+      "category": "international",
+      "country": "DE",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "france-visa-photo",
+      "appliesTo": [
+        "France Visa"
+      ],
+      "category": "international",
+      "country": "FR",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "italy-passport-photo",
+      "appliesTo": [
+        "Italy Passport"
+      ],
+      "category": "international",
+      "country": "IT",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "light",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "japan-visa-photo",
+      "appliesTo": [
+        "Japan Visa"
+      ],
+      "category": "international",
+      "country": "JP",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 45,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "japan-passport-photo",
+      "appliesTo": [
+        "Japan Passport"
+      ],
+      "category": "international",
+      "country": "JP",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 5000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "china-visa-photo",
+      "appliesTo": [
+        "China Visa"
+      ],
+      "category": "international",
+      "country": "CN",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 354,
+        "height": 472,
+        "physical": {
+          "width": 33,
+          "height": 48,
+          "unit": "mm"
+        }
+      },
+      "fileSize": {
+        "minKB": 40,
+        "maxKB": 120
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "uae-visa-photo",
+      "appliesTo": [
+        "UAE Visa"
+      ],
+      "category": "international",
+      "country": "AE",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 43,
+        "height": 55,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "saudi-visa-photo",
+      "appliesTo": [
+        "Saudi Visa"
+      ],
+      "category": "international",
+      "country": "SA",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 40,
+        "height": 60,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "qatar-visa-photo",
+      "appliesTo": [
+        "Qatar Visa"
+      ],
+      "category": "international",
+      "country": "QA",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "singapore-passport-photo",
+      "appliesTo": [
+        "Singapore Passport"
+      ],
+      "category": "international",
+      "country": "SG",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "px",
+        "width": 400,
+        "height": 514,
+        "physical": {
+          "width": 35,
+          "height": 45,
+          "unit": "mm"
+        }
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "malaysia-visa-photo",
+      "appliesTo": [
+        "Malaysia Visa"
+      ],
+      "category": "international",
+      "country": "MY",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 50,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 1000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "thailand-visa-photo",
+      "appliesTo": [
+        "Thailand Visa"
+      ],
+      "category": "international",
+      "country": "TH",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "south-korea-visa-photo",
+      "appliesTo": [
+        "South Korea Visa"
+      ],
+      "category": "international",
+      "country": "KR",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "hong-kong-visa-photo",
+      "appliesTo": [
+        "Hong Kong Visa"
+      ],
+      "category": "international",
+      "country": "HK",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 40,
+        "height": 50,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "taiwan-visa-photo",
+      "appliesTo": [
+        "Taiwan Visa"
+      ],
+      "category": "international",
+      "country": "TW",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "nigeria-passport-photo",
+      "appliesTo": [
+        "Nigeria Passport"
+      ],
+      "category": "international",
+      "country": "NG",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 51,
+        "height": 51,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 1000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "kenya-eta-photo",
+      "appliesTo": [
+        "Kenya eTA"
+      ],
+      "category": "international",
+      "country": "KE",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
+      }
+    },
+    {
+      "id": "south-africa-visa-photo",
+      "appliesTo": [
+        "South Africa Visa"
+      ],
+      "category": "international",
+      "country": "ZA",
+      "docType": "photo",
+      "captureMode": "upload",
+      "format": [
+        "image/jpeg"
+      ],
+      "dimensions": {
+        "mode": "approx",
+        "unit": "mm",
+        "width": 35,
+        "height": 45,
+        "note": "Size is given in millimetres. Keep the aspect ratio when you set pixels."
+      },
+      "fileSize": {
+        "maxKB": 2000
+      },
+      "background": "white",
+      "dpi": null,
+      "rules": [
+        "Plain background, face square to the camera, eyes open, no cap or glasses",
+        "Colour photo taken in the last 6 months"
+      ],
+      "verification": {
+        "status": "unverified",
+        "lastChecked": "2026-12-14",
+        "lastVerified": null,
+        "sources": [],
+        "notes": "Common public rule for this application. Confirm the numbers on the official page before you upload."
       }
     }
   ]

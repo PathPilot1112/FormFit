@@ -13,7 +13,18 @@ export default function Footer() {
           <a href="#exam-presets" className="font-body text-body-md text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
             Exam presets
           </a>
-          <span className="font-body text-body-md text-dark-on-surface-variant">100% Local Browser Extension</span>
+          <a href="/#pricing" className="font-body text-body-md text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            Pricing
+          </a>
+          <a href="/feedback" className="font-body text-body-md text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            Feedback
+          </a>
+          <a href="/uninstall" className="font-body text-body-md text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            Uninstall
+          </a>
+          <a href="/privacy" className="font-body text-body-md text-dark-on-surface-variant hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            Privacy
+          </a>
         </div>
       </div>
     </footer>

@@ -144,8 +144,8 @@ export default function DashboardPage() {
               Sign in to see your dashboard.
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-md text-pretty">
-              Your plan, subscription and usage live here. Sign in with email, Google or
-              Microsoft.
+              Your plan, subscription and usage live here. Sign in with email or
+              Google.
             </p>
             <Link
               href="/signin"
@@ -304,9 +304,19 @@ export default function DashboardPage() {
                       type="button"
                       onClick={() => void startCheckout(false)}
                       disabled={checkoutBusy}
-                      className="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-primary-container px-6 py-3 rounded-full font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high px-6 py-3 rounded-full font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      {checkoutBusy ? 'Opening checkout...' : 'Upgrade to Pro'}
+                      {checkoutBusy ? 'Opening checkout...' : 'Pro Monthly · ₹99'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void startCheckout(true)}
+                      disabled={checkoutBusy}
+                      className="inline-flex items-center justify-center bg-accent text-on-accent hover:opacity-90 px-6 py-3 rounded-full font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {checkoutBusy
+                        ? 'Opening checkout...'
+                        : 'Pro Yearly · ₹799 · best saving'}
                     </button>
                     {checkoutError ? (
                       <p role="alert" className="font-body text-label-sm text-light-error">

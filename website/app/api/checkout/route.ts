@@ -5,6 +5,7 @@ import {
   isPaymentsConfigured,
   productIdForPlan,
 } from '@/lib/payments';
+import { isCurrencyCode } from '@/lib/currency';
 
 export const runtime = 'nodejs';
 
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Sign in first.' }, { status: 401 });
   }
 
-  let body: { planCode?: string; yearly?: boolean } = {};
+  let body: { planCode?: string; yearly?: boolean; currency?: string } = {};
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -71,6 +72,10 @@ export async function POST(request: Request) {
           (user.user_metadata?.full_name as string | undefined) ??
           (user.user_metadata?.name as string | undefined),
       },
+      // Dodo needs Adaptive Currency on to honour this. Without it the field
+      // is ignored and the product currency is charged.
+      billing_currency:
+        body.currency && isCurrencyCode(body.currency) ? body.currency : undefined,
       return_url: process.env.DODO_PAYMENTS_RETURN_URL ?? `${origin}/checkout/success`,
       metadata: {
         supabase_user_id: user.id,

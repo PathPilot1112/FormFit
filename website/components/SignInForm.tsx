@@ -17,18 +17,6 @@ const providers = [
       </svg>
     ),
   },
-  {
-    id: 'azure' as const,
-    name: 'Microsoft',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <rect x="2" y="2" width="9.3" height="9.3" fill="#F25022" />
-        <rect x="12.7" y="2" width="9.3" height="9.3" fill="#7FBA00" />
-        <rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF" />
-        <rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900" />
-      </svg>
-    ),
-  },
 ];
 
 export default function SignInForm() {
@@ -54,8 +42,8 @@ export default function SignInForm() {
     setStatus(null);
   }
 
-  /** Google and Microsoft go through the provider's own page. */
-  async function handleProvider(provider: 'google' | 'azure') {
+  /** Google goes through the provider's own page. */
+  async function handleProvider(provider: 'google') {
     if (!supabase) {
       notReady();
       return;
@@ -120,7 +108,7 @@ export default function SignInForm() {
       }
 
       if (data.session) {
-        router.replace('/dashboard');
+        router.replace('/welcome');
         return;
       }
 
@@ -146,7 +134,7 @@ export default function SignInForm() {
       return;
     }
 
-    router.replace('/dashboard');
+    router.replace('/welcome');
   }
 
   if (ready && user) {
@@ -373,7 +361,7 @@ export default function SignInForm() {
         <span className="flex-1 h-px bg-light-outline-variant" />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3">
         {providers.map((provider) => (
           <button
             key={provider.id}

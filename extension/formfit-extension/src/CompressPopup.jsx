@@ -4,8 +4,8 @@ import 'react-easy-crop/react-easy-crop.css';
 // The same preset data that the website uses.
 import presetData from './data/exam-presets.json';
 import AuthPanel from './AuthPanel';
-import { supabase } from './lib/supabase';
-import { checkUsage, hasFreeUse, markFreeUse } from './lib/usage';
+import { API_URL, supabase } from './lib/supabase';
+import { checkUsage, recordUsage } from './lib/usage';
 
 // ---------------------------------------------------------------------------
 // Small helpers. Each one does only one job so it is easy to follow.
@@ -13,6 +13,12 @@ import { checkUsage, hasFreeUse, markFreeUse } from './lib/usage';
 
 // A flat list of every exam name from the JSON.
 const exams = presetData.categories.flatMap((category) => category.exams);
+
+// The same four exams the Free plan shows on the website.
+const FREE_EXAMS = ['SSC CGL', 'UPSC CSE', 'NEET UG', 'JEE Main'];
+
+// Where to sign in when the popup cannot keep the session.
+const WEBSITE_SIGN_IN = API_URL ? `${API_URL}/signin` : '';
 
 // The two document types people upload most often.
 const imageTypes = [
@@ -243,7 +249,27 @@ export default function CompressPopup() {
   // Login and free-try state.
   const [session, setSession] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
-  const [freeUsed, setFreeUsed] = useState(hasFreeUse);
+  // Plan name and remaining uses, sent back by the website.
+  const [usageInfo, setUsageInfo] = useState(null);
+
+  // Read the plan as soon as the session is known. This records nothing.
+  useEffect(() => {
+    if (!session) {
+      setUsageInfo(null);
+      return;
+    }
+    let active = true;
+    checkUsage(session, { exam })
+      .then((info) => {
+        if (active) setUsageInfo(info);
+      })
+      .catch(() => {
+        // The next Optimise click reports the error.
+      });
+    return () => {
+      active = false;
+    };
+  }, [session, exam]);
 
   // Follow the Supabase login session while the popup is open.
   useEffect(() => {
@@ -260,6 +286,20 @@ export default function CompressPopup() {
 
     return () => listener.subscription.unsubscribe();
   }, []);
+
+  // Free accounts see only the four free exams. Pro sees every exam.
+  const isPro =
+    usageInfo?.plan?.code === 'pro' || usageInfo?.plan?.code === 'pro_yearly';
+  const visibleExams = isPro
+    ? exams
+    : exams.filter((name) => FREE_EXAMS.includes(name));
+
+  // Keep the selection valid after the plan loads.
+  useEffect(() => {
+    if (visibleExams.length && !visibleExams.includes(exam)) {
+      setExam(visibleExams[0]);
+    }
+  }, [visibleExams, exam]);
 
   // Work out the preset and target size for the current selection.
   const preset = findPreset(exam, imageType);
@@ -348,18 +388,22 @@ export default function CompressPopup() {
     setResult(null);
 
     try {
-      // Security check: one free try, then a signed-in account is required.
-      if (session) {
-        const usage = await checkUsage(session);
-        if (!usage.allowed) {
-          setError('Daily limit reached. Please try again tomorrow.');
-          return;
-        }
-      } else if (freeUsed) {
+      // A signed-in account is always required.
+      if (!session) {
         setShowAuth(true);
-        setError('Your free try is used. Sign in to continue.');
+        setError('Sign in to use FormFit.');
         return;
       }
+
+      // Ask the website if the plan still allows a check.
+      const usage = await checkUsage(session, { exam });
+      if (!usage.allowed) {
+        setError(
+          `Your ${usage.plan?.name ?? 'plan'} limit is used up. Upgrade on the website to continue.`,
+        );
+        return;
+      }
+      setUsageInfo(usage);
 
       const canvas = await cropToCanvas(
         imageUrl,
@@ -384,12 +428,18 @@ export default function CompressPopup() {
         height: target.height,
       });
 
-      // Save the free try only after a successful compression.
-      if (!session) {
-        markFreeUse();
-        setFreeUsed(true);
+      // Count this use in the usage table.
+      try {
+        const counted = await recordUsage(session, { exam });
+        setUsageInfo(counted);
+      } catch {
+        // The image is ready, so a failed count must not block the user.
       }
     } catch (err) {
+      // An old login token sends the user back to the sign-in card.
+      if (err instanceof Error && err.message === 'Sign in first.') {
+        setShowAuth(true);
+      }
       setError(
         err instanceof Error ? err.message : 'Could not compress this image.',
       );
@@ -428,6 +478,14 @@ export default function CompressPopup() {
           <>
             <span className="max-w-[220px] truncate text-muted">
               {session.user.email}
+              {usageInfo && !usageInfo.unconfigured && (
+                <span className="ml-1 text-[10px] text-muted">
+                  · {usageInfo.plan?.name ?? 'Free'}{' '}
+                  {usageInfo.remaining === null
+                    ? 'unlimited'
+                    : `${usageInfo.remaining} left`}
+                </span>
+              )}
             </span>
             <button
               type="button"
@@ -439,9 +497,7 @@ export default function CompressPopup() {
           </>
         ) : (
           <>
-            <span className="text-muted">
-              {freeUsed ? 'Free try used' : '1 free try left'}
-            </span>
+            <span className="text-muted">Sign in to use FormFit</span>
             <button
               type="button"
               onClick={() => setShowAuth(true)}
@@ -459,6 +515,35 @@ export default function CompressPopup() {
       )}
 
       <main className="space-y-3 p-4">
+        {!session ? (
+          <section className="rounded-xl border border-line bg-white p-4 text-center">
+            <h2 className="font-display text-sm font-semibold text-brand">
+              Sign in to start
+            </h2>
+            <p className="mt-1 text-[11px] leading-snug text-muted">
+              The image tools open after sign in. Free accounts get 3 checks in
+              total.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowAuth(true)}
+              className="mt-3 w-full rounded-lg bg-brand py-2 text-xs font-semibold text-white hover:bg-brand-soft"
+            >
+              Sign in here
+            </button>
+            {WEBSITE_SIGN_IN ? (
+              <a
+                href={WEBSITE_SIGN_IN}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block text-[11px] font-semibold text-brand underline"
+              >
+                Sign in on the website
+              </a>
+            ) : null}
+          </section>
+        ) : (
+          <>
         {/* Step 1: choose the exam and the document type. */}
         <div className="grid grid-cols-2 gap-2">
           <label className="block">
@@ -473,7 +558,7 @@ export default function CompressPopup() {
               }}
               className="w-full rounded-lg border border-line bg-white px-2 py-2 text-sm outline-none focus:border-brand"
             >
-              {exams.map((name) => (
+              {visibleExams.map((name) => (
                 <option key={name} value={name}>
                   {name}
                 </option>
@@ -521,7 +606,7 @@ export default function CompressPopup() {
               </div>
             </dl>
             {preset.dimensions?.note && (
-              <p className="mt-2 text-[11px] leading-snug text-muted">
+              <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] font-semibold leading-snug text-amber-900">
                 {preset.dimensions.note}
               </p>
             )}
@@ -674,6 +759,8 @@ export default function CompressPopup() {
               Download
             </button>
           </section>
+        )}
+          </>
         )}
       </main>
     </div>

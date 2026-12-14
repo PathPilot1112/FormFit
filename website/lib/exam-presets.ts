@@ -76,9 +76,17 @@ const data = rawData as unknown as ExamData;
 export const schemaVersion = data.schemaVersion;
 export const generatedOn = data.generatedOn;
 export const statusLegend = data.statusLegend;
-export const categories = data.categories;
 export const docTypes = data.docTypes;
+
 export const presets = data.presets;
+export const categories = data.categories;
+
+/** The four exams a Free account can use. Pro opens every preset. */
+export const freeExams = ['SSC CGL', 'UPSC CSE', 'NEET UG', 'JEE Main'];
+
+export function isFreeExam(exam: string): boolean {
+  return freeExams.includes(exam);
+}
 
 export const docTypeLabels: Record<string, string> = {
   photo: 'Photo',

@@ -23,6 +23,8 @@ export interface UserRow {
   email: string | null;
   full_name: string | null;
   avatar_url: string | null;
+  phone: string | null;
+  target_exam: string | null;
   provider: string | null;
   role: 'user' | 'admin' | string;
   plan_id: string | null;
@@ -50,6 +52,18 @@ export interface UsageRow {
   count: number;
   exam: string | null;
   meta: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface FeedbackRow {
+  id: number;
+  user_id: string | null;
+  kind: string;
+  name: string | null;
+  email: string | null;
+  message: string;
+  page: string | null;
+  user_agent: string | null;
   created_at: string;
 }
 
@@ -140,7 +154,12 @@ export async function fetchPlans(): Promise<PlanRow[]> {
 
 export async function updateMyProfile(
   userId: string,
-  patch: { full_name?: string; avatar_url?: string },
+  patch: {
+    full_name?: string;
+    avatar_url?: string;
+    phone?: string;
+    target_exam?: string;
+  },
 ): Promise<UserRow> {
   if (!supabase) throw new Error('Supabase is not set up.');
   const { data, error } = await supabase
@@ -266,6 +285,18 @@ export async function adminListUsage(): Promise<UsageRow[]> {
     .limit(100)
     .returns<UsageRow[]>();
   if (error) throw fail('usage', error);
+  return data ?? [];
+}
+
+export async function adminListFeedback(): Promise<FeedbackRow[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('feedback')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(100)
+    .returns<FeedbackRow[]>();
+  if (error) throw fail('feedback', error);
   return data ?? [];
 }
 

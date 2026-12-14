@@ -42,6 +42,12 @@ export default function Hero() {
               >
                 Exam presets
               </a>
+              <a
+                href="#pricing"
+                className="font-label text-label-lg text-light-on-primary hover:text-light-secondary-container transition-colors duration-state-change ease-state-change py-2"
+              >
+                Pricing
+              </a>
             </nav>
           </div>
 

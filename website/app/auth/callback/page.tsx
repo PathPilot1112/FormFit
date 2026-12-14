@@ -37,13 +37,13 @@ function CallbackHandler() {
             setError(sessionError.message);
             return;
           }
-          router.replace('/dashboard');
+          router.replace('/welcome');
         });
       return;
     }
 
     if (!code) {
-      router.replace('/dashboard');
+      router.replace('/welcome');
       return;
     }
 
@@ -54,7 +54,7 @@ function CallbackHandler() {
           setError(authError.message);
           return;
         }
-        router.replace('/dashboard');
+        router.replace('/welcome');
       });
   }, [params, router]);
 

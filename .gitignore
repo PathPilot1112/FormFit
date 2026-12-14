@@ -52,3 +52,8 @@ desktop.ini
 # Data URL exports and temp files
 *.tmp
 *.bak
+
+# Local build folder used when a dev server holds .next
+website/.next-build/
+website/build.log
+website/.next-check/

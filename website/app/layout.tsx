@@ -3,9 +3,45 @@ import { AuthProvider } from '@/lib/auth-context';
 import AnalyticsProvider from '@/components/AnalyticsProvider';
 import './globals.css';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  title: 'FormFit — Editorial Exam Photo Checker',
-  description: 'Check pixel dimensions and file size against official exam requirements, right inside your browser tab.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'FormFit — Exam Photo and Signature Checker',
+    template: '%s · FormFit',
+  },
+  description:
+    'Check pixel dimensions and file size against exam rules, right inside your browser tab. Your photos stay on your computer.',
+  applicationName: 'FormFit',
+  keywords: [
+    'exam photo resize',
+    'signature compress',
+    'SSC photo size',
+    'UPSC photo size',
+    'browser extension',
+  ],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    siteName: 'FormFit',
+    url: '/',
+    title: 'FormFit — Exam Photo and Signature Checker',
+    description:
+      'Check pixel dimensions and file size against exam rules in your browser. No uploads.',
+    images: ['/formfit-mark-128.png'],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'FormFit — Exam Photo and Signature Checker',
+    description:
+      'Check pixel dimensions and file size against exam rules in your browser. No uploads.',
+    images: ['/formfit-mark-128.png'],
+  },
+  icons: {
+    icon: '/formfit-mark-32.png',
+    apple: '/formfit-mark-128.png',
+  },
 };
 
 export default function RootLayout({

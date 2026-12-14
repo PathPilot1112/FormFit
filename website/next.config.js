@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Lets a local build use another folder when a dev server holds `.next`.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
 };
 
 const { withSentryConfig } = require('@sentry/nextjs/config');

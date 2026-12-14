@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AccountButton from '@/components/AccountButton';
 import { useAuth } from '@/lib/auth-context';
 import {
+  adminListFeedback,
   adminListLogins,
   adminListUsage,
   adminListUsers,
@@ -12,6 +13,7 @@ import {
   adminSetUserPlan,
   adminSetUserRole,
   fetchPlans,
+  type FeedbackRow,
   type LoginRow,
   type PlanRow,
   type UsageRow,
@@ -19,13 +21,14 @@ import {
 } from '@/lib/db';
 import { formatDateTime } from '@/lib/profile';
 
-type Tab = 'users' | 'plans' | 'login' | 'usage';
+type Tab = 'users' | 'plans' | 'login' | 'usage' | 'feedback';
 
 const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'users', label: 'Users' },
   { id: 'plans', label: 'Plans' },
   { id: 'login', label: 'Login history' },
   { id: 'usage', label: 'Usage' },
+  { id: 'feedback', label: 'Feedback' },
 ];
 
 export default function AdminPage() {
@@ -35,22 +38,26 @@ export default function AdminPage() {
   const [plans, setPlans] = useState<PlanRow[]>([]);
   const [logins, setLogins] = useState<LoginRow[]>([]);
   const [usage, setUsage] = useState<UsageRow[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [nextUsers, nextPlans, nextLogins, nextUsage] = await Promise.all([
-        adminListUsers(),
-        fetchPlans(),
-        adminListLogins(),
-        adminListUsage(),
-      ]);
+      const [nextUsers, nextPlans, nextLogins, nextUsage, nextFeedback] =
+        await Promise.all([
+          adminListUsers(),
+          fetchPlans(),
+          adminListLogins(),
+          adminListUsage(),
+          adminListFeedback(),
+        ]);
       setUsers(nextUsers);
       setPlans(nextPlans);
       setLogins(nextLogins);
       setUsage(nextUsage);
+      setFeedback(nextFeedback);
     } catch (loadError) {
       setError((loadError as Error).message);
     }
@@ -161,7 +168,7 @@ export default function AdminPage() {
                 </h1>
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   {users.length} users · {plans.length} plans · {logins.length} logins ·{' '}
-                  {usage.length} usage rows
+                  {usage.length} usage rows · {feedback.length} feedback
                 </p>
               </div>
               <button
@@ -353,6 +360,40 @@ export default function AdminPage() {
                     ) : null}
                   </tbody>
                 </table>
+              </div>
+            ) : null}
+
+            {tab === 'feedback' ? (
+              <div className="flex flex-col gap-4">
+                {feedback.map((row) => (
+                  <article
+                    key={row.id}
+                    className="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-5 flex flex-col gap-2"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-label text-label-lg text-light-primary uppercase tracking-wider">
+                        {row.kind}
+                      </span>
+                      <span className="font-body text-label-sm text-light-on-surface-variant">
+                        {formatDateTime(row.created_at)}
+                        {row.page ? ` · ${row.page}` : ''}
+                      </span>
+                    </div>
+                    <p className="font-body text-body-md text-light-on-surface whitespace-pre-wrap">
+                      {row.message}
+                    </p>
+                    <p className="font-body text-label-sm text-light-on-surface-variant">
+                      {row.name ?? 'No name'}
+                      {row.email ? ` · ${row.email}` : ' · no email'}
+                      {row.user_id ? ` · ${emailFor(row.user_id)}` : ''}
+                    </p>
+                  </article>
+                ))}
+                {!feedback.length ? (
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    No feedback yet.
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </>

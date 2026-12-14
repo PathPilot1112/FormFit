@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isSupabaseConfigured } from './lib/supabase';
+import { API_URL, isSupabaseConfigured } from './lib/supabase';
 import {
   signInWithEmail,
   signInWithGoogle,
@@ -106,7 +106,7 @@ export default function AuthPanel({ onClose }) {
       </div>
 
       <p className="mt-0.5 text-[11px] text-muted">
-        Your free try is used. Sign in with Gmail or email to keep compressing.
+        FormFit needs an account. Sign in with Gmail or email to compress photos.
       </p>
 
       {/* Gmail / Google sign-in */}
@@ -171,6 +171,17 @@ export default function AuthPanel({ onClose }) {
           ? 'New here? Create an account'
           : 'Already have an account? Sign in'}
       </button>
+
+      {API_URL ? (
+        <a
+          href={`${API_URL}/signin`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-2 block text-center text-[11px] font-semibold text-brand underline"
+        >
+          Sign in on the website instead
+        </a>
+      ) : null}
 
       {message && (
         <p className="mt-2 rounded-lg bg-mist px-2 py-1.5 text-[11px] text-muted">

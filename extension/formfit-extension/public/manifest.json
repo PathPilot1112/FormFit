@@ -1,8 +1,12 @@
 {
   "manifest_version": 3,
   "name": "FormFit",
-  "version": "1.0",
-  "description": "Compress and crop exam photos and signatures to the exact size rules of SSC, banking, UPSC, NEET, GATE and more.",
+  "short_name": "FormFit",
+  "version": "1.0.0",
+  "description": "Crop and compress exam photos and signatures to the exact size rules of SSC, banking, UPSC, NEET, GATE and more. Photos stay in your browser.",
+  "author": "FormFit",
+  "homepage_url": "https://formfit.app",
+  "minimum_chrome_version": "110",
   "action": {
     "default_popup": "index.html",
     "default_title": "FormFit",
@@ -14,6 +18,7 @@
   },
   "icons": {
     "16": "formfit-mark-16.png",
+    "32": "formfit-mark-32.png",
     "48": "formfit-mark-48.png",
     "128": "formfit-mark-128.png"
   },

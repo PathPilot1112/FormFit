@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 
 const browsers = [
   {
@@ -37,35 +36,49 @@ interface InstallButtonsProps {
   className?: string;
 }
 
+/** Store links. A browser without a link shows "Coming soon". */
+const storeUrls: Record<string, string> = {
+  Firefox: process.env.NEXT_PUBLIC_FIREFOX_STORE_URL ?? '',
+  Edge: process.env.NEXT_PUBLIC_EDGE_STORE_URL ?? '',
+  Brave: process.env.NEXT_PUBLIC_BRAVE_STORE_URL ?? '',
+};
+
 export default function InstallButtons({ size = 'md', className = '' }: InstallButtonsProps) {
-  const [opening, setOpening] = useState<string | null>(null);
-
-  const handleInstall = (browser: (typeof browsers)[number]) => {
-    setOpening(browser.name);
-    setTimeout(() => setOpening(null), 2200);
-  };
-
   const sizeClasses =
     size === 'lg' ? 'px-8 py-4' : 'px-6 py-2.5';
+  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change ${sizeClasses}`;
 
   return (
     <div className={`flex flex-wrap items-center justify-center gap-3 ${className}`}>
-      {browsers.map((browser) => (
-        <button
-          key={browser.name}
-          type="button"
-          onClick={() => handleInstall(browser)}
-          aria-label={`Add FormFit to ${browser.name}`}
-          className={`inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer ${sizeClasses}`}
-        >
-          {browser.icon}
-          <span>
-            {opening === browser.name
-              ? `Opening ${browser.store}...`
-              : `Add to ${browser.name}`}
-          </span>
-        </button>
-      ))}
+      {browsers.map((browser) => {
+        const url = storeUrls[browser.name];
+
+        if (!url) {
+          return (
+            <span
+              key={browser.name}
+              className={`${baseClasses} bg-light-surface-container-high text-light-on-surface-variant`}
+            >
+              {browser.icon}
+              <span>{browser.name} · coming soon</span>
+            </span>
+          );
+        }
+
+        return (
+          <a
+            key={browser.name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Add FormFit to ${browser.name}`}
+            className={`${baseClasses} bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container cursor-pointer`}
+          >
+            {browser.icon}
+            <span>Add to {browser.name}</span>
+          </a>
+        );
+      })}
     </div>
   );
 }

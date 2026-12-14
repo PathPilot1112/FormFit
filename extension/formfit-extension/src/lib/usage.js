@@ -1,47 +1,47 @@
-import { FUNCTIONS_URL, isSupabaseConfigured } from './supabase';
+import { API_URL, isUsageConfigured } from './supabase';
 
-// localStorage remembers whether the one free try was used.
-const FREE_USE_KEY = 'formfit_free_use_v1';
-
-export function hasFreeUse() {
-  try {
-    return localStorage.getItem(FREE_USE_KEY) === 'true';
-  } catch {
-    return false; // private mode or blocked storage
-  }
-}
-
-export function markFreeUse() {
-  try {
-    localStorage.setItem(FREE_USE_KEY, 'true');
-  } catch {
-    // Ignore storage errors. The login still protects the app.
-  }
-}
-
-// Ask the Supabase Edge Function if this user may compress now.
-// The function checks the login token and records one use.
-export async function checkUsage(session) {
-  // Without Supabase keys we cannot run the security check yet.
-  if (!isSupabaseConfigured || !FUNCTIONS_URL) {
+// A signed-in account is always needed. The plan limit comes from the website.
+// Ask the FormFit website if this user may compress now.
+// The website checks the login token and the plan limit.
+// record: false = only check, record: true = also count one use.
+async function postUsage(session, options, record) {
+  // Without VITE_API_URL the limit check stays off and the app still works.
+  if (!isUsageConfigured) {
     return { allowed: true, remaining: null, unconfigured: true };
   }
 
-  const response = await fetch(`${FUNCTIONS_URL}/check-usage`, {
+  const response = await fetch(`${API_URL}/api/usage/check`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${session.access_token}`,
     },
+    body: JSON.stringify({ exam: options.exam, record }),
   });
 
   const data = await response.json().catch(() => ({}));
 
   if (response.status === 429) {
-    return { allowed: false, remaining: 0, limit: data.limit };
+    return {
+      allowed: false,
+      used: data.used,
+      remaining: 0,
+      limit: data.limit,
+      plan: data.plan,
+    };
   }
   if (!response.ok) {
-    throw new Error(data.error ?? 'The security check failed.');
+    throw new Error(data.error ?? 'The usage check failed.');
   }
   return data;
+}
+
+// Check before the work starts. Count nothing yet.
+export function checkUsage(session, options = {}) {
+  return postUsage(session, options, false);
+}
+
+// Count one use after the image is ready.
+export function recordUsage(session, options = {}) {
+  return postUsage(session, options, true);
 }

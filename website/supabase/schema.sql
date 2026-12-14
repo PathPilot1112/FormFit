@@ -38,13 +38,25 @@ alter table public.plans add column if not exists is_active boolean default true
 alter table public.plans add column if not exists created_at timestamptz default now();
 create unique index if not exists plans_code_key on public.plans (code);
 
+-- Prices are in Indian Rupees and include 18% GST.
+-- Free: 3 checks each month. Pro monthly: Rs 99. Pro yearly: Rs 799
+-- (about Rs 67 a month, one third less than 12 monthly payments).
 insert into public.plans (code, name, description, price_cents, currency, billing_interval, monthly_check_limit, features)
 values
-  ('free', 'Free', 'Every exam preset, local checks, nothing to pay.', 0, 'INR', 'month', 50,
-   '["50 photo checks each month","All exam presets","No photo uploads","Browser extension"]'::jsonb),
-  ('pro', 'Pro', 'Higher limits for people who file many forms.', 49900, 'INR', 'month', null,
-   '["Unlimited photo checks","All exam presets","Priority support","Early access to new presets"]'::jsonb)
-on conflict (code) do nothing;
+  ('free', 'Free', 'Try 4 exam formats with 3 checks. One time only.', 0, 'INR', 'month', 3,
+   '["3 free checks, one time only","All exam presets","No photo uploads","Browser extension"]'::jsonb),
+  ('pro', 'Pro Monthly', 'Unlimited checks, billed each month.', 9900, 'INR', 'month', null,
+   '["Unlimited photo checks","All exam presets","Priority support","Early access to new presets"]'::jsonb),
+  ('pro_yearly', 'Pro Yearly', 'The best value: pay once for 12 months and save one third.', 79900, 'INR', 'year', null,
+   '["Unlimited photo checks","All exam presets","Priority support","Early access to new presets","Save 33% against monthly"]'::jsonb)
+on conflict (code) do update set
+  name = excluded.name,
+  description = excluded.description,
+  price_cents = excluded.price_cents,
+  currency = excluded.currency,
+  billing_interval = excluded.billing_interval,
+  monthly_check_limit = excluded.monthly_check_limit,
+  features = excluded.features;
 
 -- ---------------------------------------------------------------------------
 -- users (one row per Supabase auth user)
@@ -54,6 +66,8 @@ create table if not exists public.users (
   email text,
   full_name text,
   avatar_url text,
+  phone text,
+  target_exam text,
   provider text default 'email',
   role text not null default 'user',
   plan_id uuid references public.plans (id) on delete set null,
@@ -68,6 +82,8 @@ create table if not exists public.users (
 alter table public.users add column if not exists email text;
 alter table public.users add column if not exists full_name text;
 alter table public.users add column if not exists avatar_url text;
+alter table public.users add column if not exists phone text;
+alter table public.users add column if not exists target_exam text;
 alter table public.users add column if not exists provider text default 'email';
 alter table public.users add column if not exists role text default 'user';
 alter table public.users add column if not exists plan_id uuid;
@@ -118,6 +134,33 @@ alter table public.usage add column if not exists exam text;
 alter table public.usage add column if not exists meta jsonb default '{}'::jsonb;
 alter table public.usage add column if not exists created_at timestamptz default now();
 create index if not exists usage_user_idx on public.usage (user_id, created_at desc);
+
+-- ---------------------------------------------------------------------------
+-- feedback (messages from the public feedback page, read by admins)
+-- ---------------------------------------------------------------------------
+create table if not exists public.feedback (
+  id bigserial primary key,
+  user_id uuid references auth.users (id) on delete set null,
+  kind text not null default 'other',
+  name text,
+  email text,
+  message text not null,
+  page text,
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.feedback add column if not exists user_id uuid;
+alter table public.feedback add column if not exists kind text default 'other';
+alter table public.feedback add column if not exists name text;
+alter table public.feedback add column if not exists email text;
+alter table public.feedback add column if not exists message text;
+alter table public.feedback add column if not exists page text;
+alter table public.feedback add column if not exists user_agent text;
+alter table public.feedback add column if not exists created_at timestamptz default now();
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+-- Writes come from the website API with the service role key, so there is
+-- no public insert policy on purpose.
 
 -- ---------------------------------------------------------------------------
 -- helpers
@@ -190,6 +233,11 @@ alter table public.plans enable row level security;
 alter table public.users enable row level security;
 alter table public.login enable row level security;
 alter table public.usage enable row level security;
+alter table public.feedback enable row level security;
+
+drop policy if exists "feedback admin read" on public.feedback;
+create policy "feedback admin read" on public.feedback for select
+  using (public.is_admin_uid(auth.uid()));
 
 drop policy if exists "plans read" on public.plans;
 create policy "plans read" on public.plans for select using (true);
