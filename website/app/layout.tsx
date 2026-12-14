@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { AuthProvider } from '@/lib/auth-context';
+import AnalyticsProvider from '@/components/AnalyticsProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: 'FormFit — Editorial Exam Photo Checker',
-  description: 'Check pixel dimensions and file size against official exam requirements, then compress locally in one click.',
+  description: 'Check pixel dimensions and file size against official exam requirements, right inside your browser tab.',
 };
 
 export default function RootLayout({
@@ -21,7 +23,11 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body className="min-h-screen flex flex-col">{children}</body>
+      <body className="min-h-screen flex flex-col">
+        <AuthProvider>
+          <AnalyticsProvider>{children}</AnalyticsProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }

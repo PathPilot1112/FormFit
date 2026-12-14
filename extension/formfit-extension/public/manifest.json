@@ -5,7 +5,17 @@
   "description": "Compress and crop exam photos and signatures to the exact size rules of SSC, banking, UPSC, NEET, GATE and more.",
   "action": {
     "default_popup": "index.html",
-    "default_title": "FormFit"
+    "default_title": "FormFit",
+    "default_icon": {
+      "16": "formfit-mark-16.png",
+      "48": "formfit-mark-48.png",
+      "128": "formfit-mark-128.png"
+    }
+  },
+  "icons": {
+    "16": "formfit-mark-16.png",
+    "48": "formfit-mark-48.png",
+    "128": "formfit-mark-128.png"
   },
   "permissions": ["identity", "storage"],
   "host_permissions": ["https://*.supabase.co/*"]

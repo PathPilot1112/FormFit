@@ -47,16 +47,8 @@ const samplePresets: SamplePreset[] = [
   })
   .filter((sample): sample is SamplePreset => sample !== null);
 
-function compressedTarget(preset: ExamPreset): number | null {
-  const min = preset.fileSize?.minKB ?? 0;
-  const max = preset.fileSize?.maxKB;
-  if (max == null) return null;
-  return Math.max(min, Math.round(max * 0.84));
-}
-
 export default function LivePreview() {
   const [activeKey, setActiveKey] = useState(samplePresets[0]?.key ?? '');
-  const [compressed, setCompressed] = useState(false);
 
   const sample =
     samplePresets.find((item) => item.key === activeKey) ?? samplePresets[0];
@@ -66,7 +58,6 @@ export default function LivePreview() {
   }
 
   const { preset } = sample;
-  const targetKb = compressedTarget(preset);
   const targetSize = describeFileSize(preset);
   const dimensions = describeDimensions(preset);
   const format = describeFormat(preset);
@@ -80,8 +71,8 @@ export default function LivePreview() {
           </h2>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
             These are live checks against the mapped preset data. Switch exam
-            rules to see how FormFit flags oversized files and compresses them
-            inside your browser tab.
+            rules to see how FormFit flags oversized files inside your browser
+            tab.
           </p>
         </div>
 
@@ -102,16 +93,10 @@ export default function LivePreview() {
               <span
                 role="status"
                 aria-live="polite"
-                className={`inline-flex items-center px-3 py-1 rounded-full ${
-                  compressed
-                    ? 'bg-success-container text-on-success-container'
-                    : 'bg-light-error-container text-light-on-error-container'
-                }`}
+                className="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container"
               >
                 <span className="font-label text-label-sm">
-                  {compressed
-                    ? 'Ready to upload'
-                    : `Too large — ${sample.rawKb} KB`}
+                  {`Too large — ${sample.rawKb} KB`}
                 </span>
               </span>
             </div>
@@ -121,10 +106,7 @@ export default function LivePreview() {
                 <button
                   key={item.key}
                   type="button"
-                  onClick={() => {
-                    setActiveKey(item.key);
-                    setCompressed(false);
-                  }}
+                  onClick={() => setActiveKey(item.key)}
                   className={`px-4 py-2.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer ${
                     item.key === sample.key
                       ? 'bg-light-primary text-light-on-primary'
@@ -157,31 +139,11 @@ export default function LivePreview() {
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Your File
                 </span>
-                <span
-                  className={`font-mono text-mono-md tabular-nums ${
-                    compressed ? 'text-success' : 'text-light-error'
-                  }`}
-                >
-                  {compressed && targetKb != null
-                    ? `${targetKb} KB`
-                    : `${sample.rawKb} KB`}
+                <span className="font-mono text-mono-md tabular-nums text-light-error">
+                  {`${sample.rawKb} KB`}
                 </span>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setCompressed(!compressed)}
-              className="w-full bg-light-primary text-light-on-primary hover:bg-light-primary-container py-4 px-6 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span>
-                {compressed
-                  ? 'Reset sample photo'
-                  : targetKb != null
-                    ? `Compress to ${targetKb} KB`
-                    : 'No size rule to compress'}
-              </span>
-            </button>
           </div>
         </div>
       </div>

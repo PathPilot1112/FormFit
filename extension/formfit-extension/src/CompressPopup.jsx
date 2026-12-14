@@ -411,7 +411,7 @@ export default function CompressPopup() {
     <div className="min-h-[380px] bg-paper font-body text-ink">
       {/* Header with the FormFit logo. */}
       <header className="flex items-center gap-3 bg-brand px-4 py-3 text-white">
-        <img src="/favicon.svg" alt="FormFit logo" className="h-9 w-9" />
+        <img src="/formfit-mark.png" alt="FormFit logo" className="h-9 w-9" />
         <div>
           <h1 className="font-display text-base font-bold leading-tight">
             FormFit

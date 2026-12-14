@@ -1,5 +1,8 @@
 'use client';
 
+import InstallButtons from '@/components/InstallButtons';
+import AccountButton from '@/components/AccountButton';
+
 export default function Hero() {
   const examBadges = [
     'UPSC CSE',
@@ -9,18 +12,6 @@ export default function Hero() {
     'IELTS',
     'DS-160 VISA',
   ];
-
-  const handleInstall = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const btn = e.currentTarget;
-    const span = btn.querySelector('span');
-    if (!span) return;
-    const original = span.textContent;
-    if (original?.includes('Opening')) return;
-    if (span) span.textContent = 'Opening Chrome Web Store...';
-    setTimeout(() => {
-      if (span) span.textContent = original || '';
-    }, 2200);
-  };
 
   return (
     <section className="relative w-full min-h-[760px] bg-dark-surface text-light-on-primary flex flex-col justify-between overflow-hidden">
@@ -34,7 +25,8 @@ export default function Hero() {
       <header className="relative z-10 w-full">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-8">
-            <a href="#top" className="font-headline text-headline-md text-light-on-primary">
+            <a href="#top" className="inline-flex items-center gap-2.5 font-headline text-headline-md text-light-on-primary">
+              <img src="/formfit-mark.png" alt="" className="h-9 w-9" />
               FormFit
             </a>
             <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-6">
@@ -53,27 +45,13 @@ export default function Hero() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-6">
-            <a
-              href="#live-preview"
-              className="hidden md:inline-block font-label text-label-lg text-light-on-primary hover:text-light-secondary-container transition-colors duration-state-change ease-state-change py-2"
-            >
-              Try sample
-            </a>
-            <button
-              type="button"
-              onClick={handleInstall}
-              className="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container px-6 py-2.5 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
-            >
-              <span>Add to Chrome</span>
-            </button>
-          </div>
+          <AccountButton />
         </div>
       </header>
 
       <div id="top" className="relative z-10 max-w-4xl mx-auto px-6 py-16 flex flex-col items-center text-center gap-6">
         <span role="status" className="inline-flex items-center bg-dark-surface/65 text-dark-on-surface px-4 py-1.5 rounded-full">
-          <span className="font-label text-label-sm tracking-wider uppercase">Chrome Extension for Exam Portals</span>
+          <span className="font-label text-label-sm tracking-wider uppercase">Browser Extension for Exam Portals</span>
         </span>
 
         <h1 className="font-editorial text-editorial-lg-mobile md:text-editorial-lg text-light-on-primary text-balance">
@@ -81,18 +59,10 @@ export default function Hero() {
         </h1>
 
         <p className="font-body text-body-lg text-light-on-primary max-w-xl text-pretty">
-          Check pixel dimensions and file size against official exam requirements, then compress locally in one click.
+          Check pixel dimensions and file size against official exam requirements, right inside your browser tab.
         </p>
 
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={handleInstall}
-            className="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container px-9 py-4 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer"
-          >
-            <span>Add to Chrome — Free</span>
-          </button>
-        </div>
+        <InstallButtons size="lg" className="pt-2" />
       </div>
 
       <div className="relative z-10 w-full pb-10 pt-4">

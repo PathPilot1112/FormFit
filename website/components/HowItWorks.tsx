@@ -11,8 +11,8 @@ const steps = [
   },
   {
     label: 'Step Three',
-    title: 'Compress locally to fit',
-    description: 'Shrink oversized JPEGs right inside Chrome to hit your exact KB target in one click.',
+    title: 'Fix the size rule',
+    description: 'See exactly how many KB you are over, then adjust the file before you submit.',
   },
 ];
 
