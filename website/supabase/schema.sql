@@ -39,7 +39,7 @@ alter table public.plans add column if not exists created_at timestamptz default
 create unique index if not exists plans_code_key on public.plans (code);
 
 -- Prices are in Indian Rupees and include 18% GST.
--- Free: 3 checks each month. Pro monthly: Rs 99. Pro yearly: Rs 799
+-- Free: 3 checks in total, one time only. Pro monthly: Rs 99. Pro yearly: Rs 799
 -- (about Rs 67 a month, one third less than 12 monthly payments).
 insert into public.plans (code, name, description, price_cents, currency, billing_interval, monthly_check_limit, features)
 values
