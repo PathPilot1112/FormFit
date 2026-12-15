@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/lib/auth-context';
 import AnalyticsProvider from '@/components/AnalyticsProvider';
+import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://formfit-coral.vercel.app';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: 'FormFit — Exam Photo and Signature Checker',
     template: '%s · FormFit',

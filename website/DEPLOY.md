@@ -8,9 +8,11 @@ Short list of what to set and where. Do the steps in order.
    `users`, `login`, `usage` and `feedback`, adds the access rules, and sets the
    prices: Free 3 checks a month, Pro Monthly ₹99, Pro Yearly ₹799.
 2. Authentication → URL Configuration:
-   - Site URL: `https://formfit-coral.vercel.app`
+   - Site URL: `https://formfit-coral.vercel.app` (not localhost)
    - Redirect URLs: `https://formfit-coral.vercel.app/auth/callback`
-     and `http://localhost:3000/auth/callback`
+     and, only for local work, `http://localhost:3000/auth/callback`
+   - If Site URL or the live callback URL is missing, Supabase sends Google
+     sign-in to localhost:3000 with the access token in the URL.
    - For the extension, add `https://<extension-id>.chromiumapp.org/supabase`
      after you load the extension and read its ID.
 3. Sign in on the site once, then run:

@@ -6,6 +6,7 @@ import {
   productIdForPlan,
 } from '@/lib/payments';
 import { isCurrencyCode } from '@/lib/currency';
+import { siteUrl } from '@/lib/site-url';
 
 export const runtime = 'nodejs';
 
@@ -60,7 +61,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const origin = request.headers.get('origin') ?? new URL(request.url).origin;
+  const origin = siteUrl();
 
   try {
     const client = createDodoClient();

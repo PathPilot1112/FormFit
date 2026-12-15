@@ -14,6 +14,16 @@ function CallbackHandler() {
     const code = params.get('code');
     const description = params.get('error_description') ?? params.get('error');
 
+    // Some providers return the tokens in the URL hash instead of a code.
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const accessToken = hash.get('access_token');
+    const refreshToken = hash.get('refresh_token');
+
+    // Remove the login tokens from the address bar and browser history.
+    if (window.location.hash || code || description) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+
     if (description) {
       setError(description);
       return;
@@ -23,11 +33,6 @@ function CallbackHandler() {
       setError('Sign in is not set up yet. Add the Supabase keys to .env.');
       return;
     }
-
-    // Some providers return the tokens in the URL hash instead of a code.
-    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    const accessToken = hash.get('access_token');
-    const refreshToken = hash.get('refresh_token');
 
     if (!code && accessToken && refreshToken) {
       supabase.auth

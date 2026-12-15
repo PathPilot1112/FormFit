@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth-context';
 import { displayName } from '@/lib/profile';
+import { authCallbackUrl } from '@/lib/site-url';
 
 const providers = [
   {
@@ -55,7 +56,7 @@ export default function SignInForm() {
 
     const { error: authError } = await supabase.auth.signInWithOAuth({
       provider,
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
+      options: { redirectTo: authCallbackUrl() },
     });
 
     if (authError) {
@@ -96,7 +97,7 @@ export default function SignInForm() {
         password,
         options: {
           data: { full_name: name.trim() },
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
+          emailRedirectTo: authCallbackUrl(),
         },
       });
 
